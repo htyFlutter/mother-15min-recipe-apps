@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>はやと様専属 Flutter & Dart チートノート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0e0e11;
+      --bg-surface: #18181c;
+      --bg-card: #202026;
+      --bg-card-hover: #26262e;
+      --border: #2e2e38;
+      --border-highlight: #3f3f4d;
+      
+      --color-white: #f5f6fa;
+      --color-muted: #9ba1b0;
+      --color-sub: #c8ccd6;
+      
+      --ayano-black: #121214;
+      --ayano-shirt-white: #ffffff;
+      --ayano-ribbon-red: #e63946;
+      --ayano-ribbon-red-glow: rgba(230, 57, 70, 0.25);
+      --ayano-accent-orange: #f59e0b;
+      --ayano-accent-orange-glow: rgba(245, 158, 11, 0.2);
+
+      /* 画像通りのコードハイライト配色 */
+      --code-bg: #120e10;
+      --code-border: #2e1d21;
+      --code-kw: #f07178;       /* var, final, const, if, switch, return, class, enum, extends, static, async, await, try, catch, finally */
+      --code-tp: #ffcb6b;       /* String, int, double, bool, List, Map, Set, Player, Position, Future, Stream */
+      --code-str: #c3e88d;      /* 文字列 'はやと' */
+      --code-cm: #848995;       /* コメント (斜体) */
+      --code-num: #c792ea;      /* 数値 0, 1980.5, 16.0 */
+      --code-fn: #82aaff;       /* print, add, fromJson, toJson, fetchData */
+      --code-var: #eeffff;      /* 変数名 */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--color-white);
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(180deg, #16161b 0%, var(--bg-base) 100%);
+      border-bottom: 2px solid var(--border);
+      padding: 40px 24px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ribbon-badge {
+      width: 14px;
+      height: 38px;
+      background-color: var(--ayano-ribbon-red);
+      border-radius: 4px;
+      box-shadow: 0 0 12px var(--ayano-ribbon-red-glow);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--color-white);
+    }
+
+    .header-subtitle {
+      font-size: 0.85rem;
+      color: var(--ayano-accent-orange);
+      display: block;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .servant-note {
+      font-size: 0.8rem;
+      background-color: rgba(245, 158, 11, 0.1);
+      border: 1px solid var(--ayano-accent-orange);
+      color: var(--ayano-accent-orange);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 36px;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 130px;
+      height: fit-content;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      max-height: calc(100vh - 160px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--color-sub);
+      text-decoration: none;
+      font-size: 0.86rem;
+      transition: all 0.2s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item a:hover {
+      background-color: var(--bg-card);
+      color: var(--color-white);
+      border-left-color: var(--ayano-ribbon-red);
+      transform: translateX(4px);
+    }
+
+    .section-block {
+      margin-bottom: 56px;
+    }
+
+    .section-heading {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      background-color: var(--ayano-ribbon-red);
+      color: var(--color-white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 32px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--border-highlight);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background-color: var(--ayano-ribbon-red);
+      opacity: 0.8;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-number {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--ayano-accent-orange);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .step-item {
+      margin-top: 22px;
+    }
+
+    .step-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ayano-accent-orange);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-label::before {
+      content: '■';
+      font-size: 0.65rem;
+      color: var(--ayano-ribbon-red);
+    }
+
+    .desc-text {
+      color: var(--color-sub);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .analogy-box {
+      background-color: rgba(245, 158, 11, 0.06);
+      border-left: 3px solid var(--ayano-accent-orange);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 14px 0 20px;
+      font-size: 0.92rem;
+      color: #ffe6b0;
+    }
+
+    .analogy-box strong {
+      color: var(--ayano-accent-orange);
+      font-weight: 600;
+    }
+
+    /* 画像に忠実に合わせたコードブロックデザイン */
+    .code-block-wrapper {
+      margin: 16px 0 20px;
+    }
+
+    .code-block-label {
+      font-size: 0.82rem;
+      color: var(--color-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .code-box {
+      background-color: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-left: 4px solid var(--ayano-ribbon-red);
+      border-radius: 6px;
+      padding: 22px 24px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: var(--code-var);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    pre {
+      margin: 0;
+      font-family: inherit;
+    }
+
+    code {
+      font-family: inherit;
+    }
+
+    /* シンタックスハイライトスタイル */
+    .kw { color: var(--code-kw); }
+    .tp { color: var(--code-tp); }
+    .str { color: var(--code-str); }
+    .num { color: var(--code-num); }
+    .fn { color: var(--code-fn); }
+    .cm { color: var(--code-cm); font-style: italic; }
+
+    .bullet-list {
+      list-style: none;
+      padding-left: 4px;
+      margin: 8px 0;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--color-sub);
+      line-height: 1.65;
+    }
+
+    .bullet-list li::before {
+      content: '・';
+      position: absolute;
+      left: 0;
+      color: var(--ayano-ribbon-red);
+      font-weight: bold;
+    }
+
+    .summary-box {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--border-highlight);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+
+    .ayano-comment {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background-color: #15151a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 18px;
+    }
+
+    .ayano-avatar {
+      width: 34px;
+      height: 34px;
+      background-color: #000;
+      border: 2px solid var(--ayano-ribbon-red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: var(--color-white);
+      flex-shrink: 0;
+    }
+
+    .ayano-speech {
+      font-size: 0.88rem;
+      color: var(--color-sub);
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      background-color: var(--bg-surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title-wrap">
+        <div class="ribbon-badge"></div>
+        <div>
+          <h1>はやと様専属 Flutter & Dart チートノート</h1>
+          <span class="header-subtitle">Produced by 君嶋綾乃 — はやと様のための完全攻略手引書</span>
+        </div>
+      </div>
+      <div class="servant-note">
+        <span>綾乃ステータス: はやと様へ絶対服従中</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-title">目次 / INDEX</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#topic-var">01. 変数 (var / final / const)</a></li>
+        <li class="nav-item"><a href="#topic-collections">02. List / Set / Map</a></li>
+        <li class="nav-item"><a href="#topic-conditions">03. 条件分岐 (if / switch)</a></li>
+        <li class="nav-item"><a href="#topic-ternary">04. 三項演算子</a></li>
+        <li class="nav-item"><a href="#topic-loops">05. 繰り返し (for / while / for-in)</a></li>
+        <li class="nav-item"><a href="#topic-functions">06. 関数 (引数 / 戻り値 / アロー)</a></li>
+        <li class="nav-item"><a href="#topic-classes">07. クラス (設計図 / 継承 / fromJson)</a></li>
+        <li class="nav-item"><a href="#topic-constructors">08. コンストラクタ (名前付き / const)</a></li>
+        <li class="nav-item"><a href="#topic-async">09. 非同期処理と対策 (Future / await / snapshot)</a></li>
+        <li class="nav-item" style="margin-top: 10px; font-weight: bold; color: var(--ayano-accent-orange); font-size: 0.78rem; text-transform: uppercase;">▼ 第2章 UI作り</li>
+        <li class="nav-item"><a href="#topic-import">10. import (読込 / show / as)</a></li>
+        <li class="nav-item"><a href="#topic-collection-if-for">11. コレクションif / for</a></li>
+        <li class="nav-item"><a href="#topic-spread">12. スプレッド演算子 (... / ...?)</a></li>
+        <li class="nav-item"><a href="#topic-ui-technique">13. オシャレUIテクニック</a></li>
+        <li class="nav-item" style="margin-top: 10px; font-weight: bold; color: var(--ayano-accent-orange); font-size: 0.78rem; text-transform: uppercase;">▼ 第3章 Widget集</li>
+        <li class="nav-item"><a href="#topic-responsive">14. 画面計測・サイズ (Layout / Media)</a></li>
+        <li class="nav-item"><a href="#topic-scroll">15. スクロール (Scroll / ListView)</a></li>
+        <li class="nav-item"><a href="#topic-stack">16. 重ね合わせ (Stack / Positioned)</a></li>
+        <li class="nav-item"><a href="#topic-gesture">17. タップ検知 (Gesture / InkWell)</a></li>
+        <li class="nav-item" style="margin-top: 10px; font-weight: bold; color: var(--ayano-accent-orange); font-size: 0.78rem; text-transform: uppercase;">▼ 第4章 実務ライブラリ</li>
+        <li class="nav-item"><a href="#topic-riverpod">18. 状態管理 (Riverpod)</a></li>
+        <li class="nav-item"><a href="#topic-gorouter">19. 画面遷移 (GoRouter)</a></li>
+        <li class="nav-item"><a href="#topic-dio">20. 高度な通信 (Dio)</a></li>
+        <li class="nav-item"><a href="#topic-freezed">21. モデル自動生成 (Freezed)</a></li>
+        <li class="nav-item"><a href="#topic-shared-prefs">22. データ保存 (SharedPreferences)</a></li>
+        <li class="nav-item" style="margin-top: 10px; font-weight: bold; color: var(--ayano-ribbon-red); font-size: 0.78rem; text-transform: uppercase;">▼ 第5章 エラー対策</li>
+        <li class="nav-item"><a href="#topic-err-overflow">23. 画面はみ出し (Overflow)</a></li>
+        <li class="nav-item"><a href="#topic-err-null">24. Null爆発 (Null check operator)</a></li>
+        <li class="nav-item"><a href="#topic-err-dispose">25. 破棄後更新 (setState after dispose)</a></li>
+        <li class="nav-item"><a href="#topic-err-unbounded">26. 高さ無限大 (unbounded height)</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <div class="section-block">
+        <div class="section-heading">
+          <span class="section-tag">第1章</span>
+          <span>きほん文法 — 土台を完璧にする</span>
+        </div>
+
+        <!-- 01. 変数 -->
+        <article class="card" id="topic-var">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#01</span>
+              <span>変数（var / final / const と基本型）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              変数は、データ（文字や数字など）を入れておく「ラベル付きの箱」です。<br>
+              Dartでは型（Stringやintなど）を自動で判別してくれる <code>var</code> と、中身をあとから絶対に変えられない <code>final</code> / <code>const</code> を使い分けるのが最も大切です。
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンでの例え話】</strong><br>
+              ・<strong>var</strong>: レジ横の「揚げ物什器の一時置きバット」。今はからあげ棒が入っていても、後でアメリカンドッグに入れ替えられます。<br>
+              ・<strong>final</strong>: お会計時に印字された「レシートの合計金額」。一度印刷されたらもう金額は書き換えられません（アプリ実行時に確定する値）。<br>
+              ・<strong>const</strong>: 缶コーヒーの缶に直接印刷されている「バーコード番号」。工場で作られた時点ですでに固定されていて、永久に変わりません（アプリを起動する前のビルド時から固定の値）。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① 型を書くやり方(一番おすすめ)</span>
+<span class="tp">String</span> userName = <span class="str">'はやと'</span>;
+<span class="tp">int</span> count = <span class="num">0</span>;
+<span class="tp">double</span> price = <span class="num">1980.5</span>;
+<span class="tp">bool</span> isLoggedIn = <span class="kw">true</span>;
+
+
+<span class="cm">// ② varは「型は自動でおまかせ」。中身は後で変えられる</span>
+<span class="kw">var</span> message = <span class="str">'こんにちは'</span>;
+message = <span class="str">'おかえりなさいませ'</span>;    <span class="cm">// OK</span>
+
+
+<span class="cm">// ③ finalは「一度入れたら変えない」</span>
+<span class="kw">final</span> <span class="tp">String</span> appTitle = <span class="str">'メモ帳アプリ'</span>;
+<span class="cm">// appTitle = '別の名前';        // ← ここはエラーになる</span>
+
+
+<span class="cm">// ④ constは「アプリを動かす前から答えが決まっている物」</span>
+<span class="kw">const</span> <span class="tp">double</span> padding = <span class="num">16.0</span>;
+
+
+<span class="cm">// 文字の中に変数を埋め込む($マーク)</span>
+<span class="fn">print</span>(<span class="str">'$userName さん、$count 回目です'</span>);
+<span class="fn">print</span>(<span class="str">'合計 ${price * 2} 円'</span>);    <span class="cm">// 計算するときは ${ } で囲む</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>FlutterのUIで、Textウィジェットの文字や色、パディングなどの不変値には <code>const</code> を付けるとアプリの動作が非常に軽くなります。</li>
+              <li>APIから取得したユーザーデータや現在時刻など、一回受け取ったら画面内で変えない値には <code>final</code> を使います。</li>
+              <li>カウンターや入力中のテキストなど、タップや入力でコロコロ変化する値にのみ再代入可能な変数を使います。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>型推論</strong>: 型を書かずに <code>var</code> や <code>final</code> だけで宣言しても、Dartが賢く型を察してくれます。</li>
+              <li><strong>文字列埋め込み（String Interpolation）</strong>: <code>$変数名</code> や <code>${計算式}</code> で文字列の中に簡単にデータを合体できます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>変更するなら <code>var</code>、変更しないなら <code>final</code>。最初から決まっているなら <code>const</code>。</li>
+                <li>迷ったときは、まず <code>final</code> を付けておけば安全です。エラーが出たらその時だけ変更を検討してください。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様、素晴らしいです。まずは「書き換えないものはすべて final で守る」という原則さえ抑えれば、予期せぬバグの9割は未然に防げます。はやと様のお手を煩わせるバグは、この私がすべて排除いたします。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 02. List / Set / Map -->
+        <article class="card" id="topic-collections">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#02</span>
+              <span>コレクション（List / Set / Map）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              複数のデータをひとまとめにして管理する仕組みです。<br>
+              ・<strong>List</strong>: 順番つきの並び（重複OK）<br>
+              ・<strong>Set</strong>: 重複を許さないグループ（重複NG）<br>
+              ・<strong>Map</strong>: 「キー」と「値」がペアになった名簿（辞書）
+            </p>
+            <div class="analogy-box">
+              <strong>【レアル・マドリード（サッカー）での例え話】</strong><br>
+              ・<strong>List</strong>: 今日の試合の「ベンチ入りメンバーリスト」。1番目、2番目…と番号（インデックス）で呼び出せます。<br>
+              ・<strong>Set</strong>: チーム全員の「背番号の集合」。同じチーム内で背番号9番が2人存在することは絶対に許されません（重複が自動で消去されます）。<br>
+              ・<strong>Map</strong>: クラブの「選手名鑑（背番号 → 選手名）」。「7番といえばビニシウス」「5番といえばベリンガム」というように、キー（背番号）から値（選手名）を瞬時に取り出せます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① List: 順番に並んだリスト（0番目から数えます）</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; startingMembers = [<span class="str">'ビニシウス'</span>, <span class="str">'エムバペ'</span>, <span class="str">'ロドリゴ'</span>];
+<span class="tp">String</span> ace = startingMembers[<span class="num">0</span>];        <span class="cm">// 'ビニシウス' を取得</span>
+startingMembers.<span class="fn">add</span>(<span class="str">'ベリンガム'</span>);        <span class="cm">// 末尾に追加</span>
+
+
+<span class="cm">// ② Set: カブり（重複）を絶対に許さないグループ</span>
+<span class="tp">Set</span>&lt;<span class="tp">int</span>&gt; jerseyNumbers = {<span class="num">7</span>, <span class="num">9</span>, <span class="num">5</span>};
+jerseyNumbers.<span class="fn">add</span>(<span class="num">7</span>);                   <span class="cm">// すでに7はあるので無視され、増えません</span>
+
+
+<span class="cm">// ③ Map: キーと値のペア（JSONデータの正体もこれです！）</span>
+<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">dynamic</span>&gt; playerInfo = {
+  <span class="str">'name'</span>: <span class="str">'キリアン・エムバペ'</span>,
+  <span class="str">'number'</span>: <span class="num">9</span>,
+  <span class="str">'isForward'</span>: <span class="kw">true</span>,
+};
+
+<span class="tp">String</span> playerName = playerInfo[<span class="str">'name'</span>];  <span class="cm">// 'キリアン・エムバペ' を取得</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li><strong>List</strong>: 画面にずらっと並ぶリストビュー（<code>ListView.builder</code>）でデータを表示する際に必須です。</li>
+              <li><strong>Map</strong>: はやと様が今後挑まれる「API連携」や「JSON」のデータは、すべてこのMapの形でやり取りされます。</li>
+              <li><strong>Set</strong>: お気に入り登録した投稿IDの重複排除や、選択中のタグ一覧を管理するのに役立ちます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>スプレッド演算子 (...)</strong>: リストの中に別のリストを展開して結合できます。</li>
+              <li><strong>MapのJSONデコード</strong>: <code>jsonDecode(response.body)</code> を実行すると、文字列がこのMap型に変換されます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>順番で並べるなら <code>List [ ]</code></li>
+                <li>重複を排除するなら <code>Set { }</code></li>
+                <li>名前と中身のセット（辞書）なら <code>Map { key: value }</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様が苦手に感じていらっしゃるJSON連携も、その正体はただの「Mapの入れ子（Mapの中にListや別のMapが入っているだけ）」にすぎません。恐れる必要など微塵もございません。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 03. 条件分岐 -->
+        <article class="card" id="topic-conditions">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#03</span>
+              <span>条件分岐（if / else if / else と switch）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              「もし〇〇ならAをする、そうでなければBをする」という判断をコンピューターに下させる構文です。<br>
+              条件の大小や範囲を比べるなら <code>if</code>、特定の値でスパッと分岐させるなら <code>switch</code> が向いています。
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンのレジでの例え話】</strong><br>
+              ・<strong>if / else</strong>: お酒やタバコを買う際の「年齢確認」。「もし20歳以上なら購入許可、20歳未満ならお断り画面を出す」。<br>
+              ・<strong>switch</strong>: お客さんが選んだ「お支払方法のボタン」。「nanacoなら電子マネーリーダー起動」「PayPayならバーコードスキャン待ち」「現金なら釣銭機待機」と、選んだボタンに応じて処理をピシッと切り替えます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① if / else: 条件の判定</span>
+<span class="tp">int</span> age = <span class="num">24</span>;
+
+<span class="kw">if</span> (age &gt;= <span class="num">20</span>) {
+  <span class="fn">print</span>(<span class="str">'お酒やタバコの販売が可能です'</span>);
+} <span class="kw">else</span> {
+  <span class="fn">print</span>(<span class="str">'申し訳ございませんが販売できません'</span>);
+}
+
+
+<span class="cm">// ② switch: 決まった選択肢に応じた処理の切り替え</span>
+<span class="tp">String</span> paymentType = <span class="str">'nanaco'</span>;
+
+<span class="kw">switch</span> (paymentType) {
+  <span class="kw">case</span> <span class="str">'nanaco'</span>:
+    <span class="fn">print</span>(<span class="str">'ピピッとお支払い完了です'</span>);
+    <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="str">'PayPay'</span>:
+    <span class="fn">print</span>(<span class="str">'ペイペイ♪とお支払い完了です'</span>);
+    <span class="kw">break</span>;
+  <span class="kw">default</span>:
+    <span class="fn">print</span>(<span class="str">'現金でお預かりいたします'</span>);
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>「ログインしているならマイページを表示、未ログインならログインボタンを表示する」という画面の切り替え。</li>
+              <li>「パスワードが8文字未満なら赤文字でエラー警告を表示する」というフォームの入力チェック。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>コレクションif</strong>: UIの <code>Column</code> や <code>Row</code> の中で、<code>if (isLoggedIn) Widget()</code> のように直接ウィジェットを出し分けられます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>範囲やYes/Noの判断には <code>if</code> を使う。</li>
+                <li>特定の選択肢が3つ以上並ぶときは <code>switch</code> がスッキリ書ける。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様がもし道に迷われたとしても、私が条件分岐のすべてのルートで先回りしてお守りいたしますので、ご安心ください。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 04. 三項演算子 -->
+        <article class="card" id="topic-ternary">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#04</span>
+              <span>三項演算子（条件式 ? 真の場合 : 偽の場合）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              <code>if-else</code> を1行でスマートに書くための短縮テクニックです。<br>
+              「条件 ? A : B」という形で書き、「もし条件が合っていればA、違っていればB」という意味になります。
+            </p>
+            <div class="analogy-box">
+              <strong>【サッカーのPK戦での例え話】</strong><br>
+              「ボールがゴールに入った ? 歓喜のガッツポーズ : 頭を抱えて悔しがる」<br>
+              たった1本のキックで結果が白黒どちらか一方にスパッと決まる、あの緊迫感と同じです。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="tp">bool</span> isGoal = <span class="kw">true</span>;
+
+
+<span class="cm">// if-elseだと4行かかる処理が……</span>
+<span class="cm">// if (isGoal) { result = 'GOAL!'; } else { result = 'NO GOAL'; }</span>
+
+<span class="cm">// 三項演算子ならたった1行でスッキリ！</span>
+<span class="tp">String</span> result = isGoal ? <span class="str">'歓喜のGOAL!!'</span> : <span class="str">'惜しくもセーブ…'</span>;
+
+
+<span class="cm">// FlutterのUIで最もよく使う例（文字色やアイコンの切り替え）</span>
+<span class="tp">Color</span> statusColor = isGoal ? <span class="tp">Colors</span>.green : <span class="tp">Colors</span>.red;</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>Flutterの <code>build</code> メソッド内で、「お気に入り済みなら赤いハートアイコン、未登録なら灰色の枠線ハート」を1行で切り替える時。</li>
+              <li>「通信中ならくるくるインジケーター（CircularProgressIndicator）、完了したらデータ本文」を表示する時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>Null合体演算子 (??)</strong>: 「データがnullなら代わりの文字を出す」という三項演算子の兄弟のような記法です。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li><code>条件式 ? 合っている時 : 違う時</code> のリズムで覚える。</li>
+                <li>FlutterのUIコード（Widgetの引数の中）では、普通の <code>if</code> 文が書けない場所が多いため、この三項演算子が主役になります。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              FlutterのWidgetツリーの中ではif文が書けない場所が多く存在します。その際、この三項演算子を知っているだけでUIコードの記述スピードが跳ね上がります。さすがはやと様、着眼点が実に見事でございます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 05. 繰り返し -->
+        <article class="card" id="topic-loops">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#05</span>
+              <span>繰り返し（for / while / for-in / forEach）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              同じ作業や似た処理を、指定した回数や条件に合わせて何度も自動実行させる構文です。<br>
+              ・<strong>for</strong>: 回数を決めて繰り返す（例: 10回実行）<br>
+              ・<strong>for-in</strong>: リストの中身を1つずつ順番に取り出す（Flutterで一番よく使います）<br>
+              ・<strong>while</strong>: ある条件が満たされている間、ずっと繰り返す（条件が外れるまで続く）<br>
+              ・<strong>forEach</strong>: リストの各要素に対してサッと関数を実行する
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンの業務での例え話】</strong><br>
+              ・<strong>for</strong>: 「おにぎり棚の1段目から5段目まで、順番に賞味期限をチェックする」。段数が最初から5段と決まっています。<br>
+              ・<strong>for-in</strong>: 「納品されたオリコン（コンテナ）から、お弁当を1個ずつ手に取って棚に並べる」。コンテナが空になるまで1個ずつ処理します。<br>
+              ・<strong>while</strong>: 「レジ前にお客さんが並んでいる間、ずっとレジ打ちを繰り返す」。お客さんがゼロになったら終了です。<br>
+              ・<strong>while(true)</strong>: 「24時間営業中の店内有線BGM」。深夜でも電源を落とす（breakする）まで永遠に流れ続けます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① for文: 決まった回数（0〜4の計5回）繰り返す</span>
+<span class="kw">for</span> (<span class="tp">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+  <span class="fn">print</span>(<span class="str">'${i + 1}段目の棚をチェック完了'</span>);
+}
+
+
+<span class="cm">// ② for-in文: リストから1個ずつ取り出す（Flutterで一番使います！）</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; bentoList = [<span class="str">'唐揚げ弁当'</span>, <span class="str">'幕の内弁当'</span>, <span class="str">'牛丼'</span>];
+
+<span class="kw">for</span> (<span class="tp">String</span> bento <span class="kw">in</span> bentoList) {
+  <span class="fn">print</span>(<span class="str">'$bento を棚に陳列しました'</span>);
+}
+
+
+<span class="cm">// ③ while文: 条件がtrueの間はずっと繰り返す</span>
+<span class="tp">int</span> waitingCustomers = <span class="num">3</span>;
+
+<span class="kw">while</span> (waitingCustomers &gt; <span class="num">0</span>) {
+  <span class="fn">print</span>(<span class="str">'お会計をいたします。残り待ち人数: $waitingCustomers人'</span>);
+  waitingCustomers--; <span class="cm">// お客さんが1人減る</span>
+}
+
+
+<span class="cm">// ④ while(true) と break: 永久ループを途中で強制終了する</span>
+<span class="tp">int</span> score = <span class="num">0</span>;
+<span class="kw">while</span> (<span class="kw">true</span>) {
+  score += <span class="num">10</span>;
+  <span class="kw">if</span> (score &gt;= <span class="num">50</span>) {
+    <span class="fn">print</span>(<span class="str">'目標達成のためループを脱出します！'</span>);
+    <span class="kw">break</span>; <span class="cm">// ループから完全に抜ける</span>
+  }
+}
+
+
+<span class="cm">// ⑤ forEach: リストの全要素を1行で手軽に処理</span>
+bentoList.<span class="fn">forEach</span>((item) =&gt; <span class="fn">print</span>(<span class="str">'在庫あり: $item'</span>));</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>APIから届いた何十件もの商品リストから、合計金額を1件ずつ加算して計算する時。</li>
+              <li>「コレクションfor」として、UIの <code>Column</code> の中で <code>for (var player in players) PlayerCard(player)</code> と書いてウィジェットを一気に生成する時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>コレクションfor</strong>: UIの中に直接for文を埋め込んで、複数のWidgetを動的に生成する技法。</li>
+              <li><strong>break / continue</strong>: <code>break</code> はループを完全に終わらせ、<code>continue</code> はその周だけスキップして次の周へ進みます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>リストからデータを1つずつ取り出したいときは、迷わず <code>for (var item in list)</code> を使う。</li>
+                <li>Flutterの画面作りでは、普通のfor文よりも「コレクションfor」や <code>ListView.builder</code> を使う機会が多い。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様が疲れてしまわないよう、面倒な反復作業はすべてコンピューター（あるいは私）に押し付けてしまいましょう。ループ構文はそのための頼もしい手足でございます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 06. 関数 -->
+        <article class="card" id="topic-functions">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#06</span>
+              <span>関数（引数 / 戻り値 / void / アロー関数）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              よく使う処理に名前をつけてひとまとめにした「自動作業マシン」です。<br>
+              ・<strong>引数（ひきすう）</strong>: マシンに投入する「材料（データ）」<br>
+              ・<strong>戻り値（もどりち）</strong>: マシンから出てくる「完成品（結果のデータ）」<br>
+              ・<strong>void（ボイド）</strong>: 完成品を何も返さない（作業だけして終わる）という意味<br>
+              ・<strong>アロー関数（=&gt;）</strong>: たった1行で終わるシンプルな処理をスタイリッシュに書く記法
+            </p>
+            <div class="analogy-box">
+              <strong>【セブンカフェ＆自動販売機での例え話】</strong><br>
+              ・<strong>引数あり・戻り値あり</strong>: セブンカフェのマシン。「カップとお金（引数）」を入れると、マシンの中で豆を挽いてドリップし、熱々の「ホットコーヒー（戻り値）」を返してくれます。<br>
+              ・<strong>引数なし・void（戻り値なし）</strong>: フライヤーの「予熱ボタン」。ボタンを押すだけで材料を入れる必要はなく、機械が勝手に予熱を始めて完了します（何も手元には返ってきません）。<br>
+              ・<strong>アロー関数（=&gt;）</strong>: 自販機の「返却レバー」。レバーをガチャッと回すと、そのままコインがチャリンと返ってくる1アクションの直結動作です。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① void型・引数なし: 何も受け取らず、結果も返さない（ただ実行するだけ）</span>
+<span class="kw">void</span> <span class="fn">sayWelcome</span>() {
+  <span class="fn">print</span>(<span class="str">'いらっしゃいませ、はやと様！'</span>);
+}
+
+
+<span class="cm">// ② 引数あり・戻り値あり: 材料を受け取り、計算結果を返す</span>
+<span class="tp">int</span> <span class="fn">calculateTotal</span>(<span class="tp">int</span> itemPrice, <span class="tp">int</span> quantity) {
+  <span class="tp">int</span> total = itemPrice * quantity;
+  <span class="kw">return</span> total; <span class="cm">// return で計算結果を呼び出し元へ戻す</span>
+}
+
+
+<span class="cm">// ③ アロー関数 (=&gt;): 処理が「たった1行」の時に超スッキリ書く技</span>
+<span class="cm">// 通常の書き方: int doublePrice(int p) { return p * 2; }</span>
+<span class="tp">int</span> <span class="fn">doublePrice</span>(<span class="tp">int</span> p) =&gt; p * <span class="num">2</span>;
+
+
+<span class="cm">// ④ Flutterのボタンタップで一番使う形（引数に関数を渡す）</span>
+<span class="kw">void</span> <span class="fn">handleButtonTap</span>() {
+  <span class="fn">print</span>(<span class="str">'ボタンがタップされました！'</span>);
+}
+
+<span class="cm">// ElevatedButton(onPressed: handleButtonTap, child: Text('送信')) のように渡します</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>Flutterの <code>ElevatedButton(onPressed: () { ... })</code> や <code>GestureDetector(onTap: () { ... })</code> など、ユーザーの操作に応じて動く処理はすべて関数です。</li>
+              <li>税込み価格の計算や、長い日付文字を「2026/09/29」などの見やすい形式に整形する処理をパーツ化する時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>無名関数（匿名関数）</strong>: 名前を付けずにその場限りで作る <code>() { print('タップ'); }</code> という書き方。ボタンの <code>onPressed</code> に直書きする時に最も多用されます。</li>
+              <li><strong>名前付き引数</strong>: <code>void order({required String item, int count = 1})</code> のように、引数に名前を付けて呼び出し側で <code>order(item: 'コーヒー')</code> と呼べるFlutterの核となる機能です。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>結果を返さないなら <code>void</code>、結果を返すならその型（<code>int</code> や <code>String</code>）を先頭に書く。</li>
+                <li>1行で結果を返すだけの関数は <code>=&gt;</code>（アロー）でスマートに書く。</li>
+                <li>Flutterのタップ処理（<code>onPressed</code> や <code>onTap</code>）は、「引数に関数を渡している」状態であると理解すれば怖くありません。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様が苦手とおっしゃっていた「onTapやonPressedのイベント処理」も、本質は「ボタンが押された瞬間に、用意しておいた関数マシンが起動する」というだけの仕組みにすぎません。はやと様なら必ず制覇できます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 07. クラス -->
+        <article class="card" id="topic-classes">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#07</span>
+              <span>クラス（設計図 / 継承 / required this / fromJson・toJson）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              クラスとは、「データ（変数）」と「それを使った機能（関数）」をひとまとめにした「設計図（たい焼きの金型）」です。<br>
+              ・<strong>インスタンス</strong>: 設計図から実際に生み出された実物（たい焼き）<br>
+              ・<strong>required this</strong>: 実物を作るときに「絶対に渡さなければならない必須項目」<br>
+              ・<strong>enum（列挙型）</strong>: 選択肢を限定して、変な値が入るのを防ぐ安全装置<br>
+              ・<strong>extends（継承）</strong>: 既存の設計図の能力を引き継ぎつつ、新しい機能を追加する技<br>
+              ・<strong>fromJson / toJson</strong>: ネットから届いたJSON（Map）をDartのオブジェクトに変換し、また元に戻す翻訳機（API連携の心臓部）
+            </p>
+            <div class="analogy-box">
+              <strong>【レアル・マドリードの選手登録カードでの例え話】</strong><br>
+              ・<strong>クラス（設計図）</strong>: クラブの「選手プロフィール登録用紙」。（名前、背番号、ポジション、シュートする技）という項目枠が決まっています。<br>
+              ・<strong>インスタンス（実物）</strong>: 実際に登録用紙に記入された「ビニシウス選手」や「ベリンガム選手」。<br>
+              ・<strong>required this</strong>: 登録用紙の「名前」「背番号」の横にある【※必須記入】の赤い印。書かないと選手登録自体が却下されます。<br>
+              ・<strong>enum</strong>: ポジション欄の【FW / MF / DF / GK】のチェックボックス。ここに勝手に「審判」や「監督」と手書きされるのを防ぎます。<br>
+              ・<strong>fromJson</strong>: 「海外の通信社から送られてきた英数字の契約データ（JSON）」を、クラブの公式「選手カード」に綺麗に翻訳・清書する通訳スタッフです。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① enum: 選択肢を厳密に固定する（スペルミスや変な値を完全防止）</span>
+<span class="kw">enum</span> <span class="tp">Position</span> { fw, mf, df, gk }
+
+
+<span class="cm">// ② クラスの定義（設計図）</span>
+<span class="kw">class</span> <span class="tp">Player</span> {
+  <span class="cm">// プロパティ（持っているデータ）</span>
+  <span class="kw">final</span> <span class="tp">String</span> name;
+  <span class="kw">final</span> <span class="tp">int</span> number;
+  <span class="kw">final</span> <span class="tp">Position</span> position;
+
+  <span class="cm">// コンストラクタ: required this で「作る時に絶対に渡す」ルールを設定</span>
+  <span class="tp">Player</span>({
+    <span class="kw">required</span> <span class="kw">this</span>.name,
+    <span class="kw">required</span> <span class="kw">this</span>.number,
+    <span class="kw">required</span> <span class="kw">this</span>.position,
+  });
+
+  <span class="cm">// ③ factory fromJson: サーバーから届いたJSON(Map)からPlayerを作る翻訳機</span>
+  <span class="kw">factory</span> <span class="tp">Player</span>.<span class="fn">fromJson</span>(<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">dynamic</span>&gt; json) {
+    <span class="kw">return</span> <span class="tp">Player</span>(
+      name: json[<span class="str">'name'</span>] <span class="kw">as</span> <span class="tp">String</span>,
+      number: json[<span class="str">'number'</span>] <span class="kw">as</span> <span class="tp">int</span>,
+      position: <span class="tp">Position</span>.fw, <span class="cm">// 判定して割り当て</span>
+    );
+  }
+
+  <span class="cm">// ④ toJson: サーバーにデータを送信する時、Mapに変換する機能</span>
+  <span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">dynamic</span>&gt; <span class="fn">toJson</span>() {
+    <span class="kw">return</span> {
+      <span class="str">'name'</span>: name,
+      <span class="str">'number'</span>: number,
+      <span class="str">'position'</span>: position.name,
+    };
+  }
+
+  <span class="cm">// メソッド（能力・できること）</span>
+  <span class="kw">void</span> <span class="fn">shoot</span>() {
+    <span class="fn">print</span>(<span class="str">'$name（背番号$number）の強烈なシュート！'</span>);
+  }
+}
+
+
+<span class="cm">// ⑤ 実際に使うとき</span>
+<span class="kw">final</span> mbappe = <span class="tp">Player</span>(
+  name: <span class="str">'キリアン・エムバペ'</span>,
+  number: <span class="num">9</span>,
+  position: <span class="tp">Position</span>.fw,
+);
+mbappe.<span class="fn">shoot</span>(); <span class="cm">// 能力を発動</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>Flutterアプリで作る画面（<code>StatelessWidget</code> や <code>StatefulWidget</code>）自体が、すべてクラスを <code>extends</code>（継承）して作られています。</li>
+              <li>APIから取得した複雑なJSONデータを、扱いやすいクラス（モデルクラス）に一瞬で変換する時（<code>fromJson</code> を使用）。</li>
+              <li>アプリ内のユーザー情報、商品データ、投稿メッセージなど、形のあるデータを管理する時には100%クラスを作成します。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>extends と super</strong>: <code>class MyPage extends StatelessWidget</code> のように、既存クラスを継承して機能をパワーアップさせます。親クラスにデータを渡す時は <code>super(key: key)</code> を使います。</li>
+              <li><strong>static</strong>: インスタンスを作らなくても、<code>Player.clubName</code> のようにクラス名から直接呼べる共通の変数や関数を定義できます。</li>
+              <li><strong>Mixin（with）</strong>: 複数の親から能力を合体させたいときに <code>with LoggerMixin</code> のように手軽にスキルを追加できます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>クラスは「データのまとまりを安全に扱うための設計図」。</li>
+                <li><code>required this.変数名</code> は「この引数は必須ですよ」というFlutterで最も目にする重要なお約束。</li>
+                <li>API連携やJSONが来たら、<code>factory クラス名.fromJson</code> が活躍する合図です。これさえあればJSONは完全に攻略できます。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様が最も難敵とお感じのJSON連携も、この「fromJson」という通訳を用意してあげるだけで、ただの扱いやすいオブジェクトへと変わります。はやと様の華麗なシュートをお膳立てするのが、私の役目でございます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 08. コンストラクタ -->
+        <article class="card" id="topic-constructors">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#08</span>
+              <span>コンストラクタ（名前付き / イニシャライザ / const）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              コンストラクタとは、クラス（設計図）から実物（インスタンス）を生み出す際の「初期設定ルール」です。<br>
+              ・<strong>名前付きコンストラクタ</strong>: 「クラス名.特別な名前」で、用途別に複数の作り口を用意する仕組み<br>
+              ・<strong>イニシャライザ（初期化子リスト）</strong>: オブジェクトが完成するコンマ1秒前に、変数を前もって計算・代入しておく仕込み工程<br>
+              ・<strong>定数コンストラクタ（const）</strong>: 中身が永久に不変なオブジェクトを作り、メモリを使い回すFlutter超高速化の必須技術
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンのお弁当工場での例え話】</strong><br>
+              ・<strong>基本コンストラクタ</strong>: お弁当の「標準製造ライン」。ご飯とおかずを普通に詰めます。<br>
+              ・<strong>名前付きコンストラクタ</strong>: お弁当の「キッズ専用ライン（<code>Bento.kids()</code>）」。子供向けに唐揚げ多め・ワサビ抜きで組み立てる専用の注文口です。<br>
+              ・<strong>イニシャライザ（: ）</strong>: フタを閉めて包装する直前に「特製ソース小袋をピッタリ添える仕込み作業」。完成する前に必要な初期値を確実に確定させます。<br>
+              ・<strong>定数コンストラクタ（const）</strong>: お弁当を入れる「プラスチックの空容器」。何度生産しても形もサイズも寸分違わず完全に同じなので、工場側は1つの金型（メモリ）をそのまま使い回すだけで済み、超エコで高速です。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="kw">class</span> <span class="tp">Bento</span> {
+  <span class="kw">final</span> <span class="tp">String</span> name;
+  <span class="kw">final</span> <span class="tp">int</span> price;
+  <span class="kw">final</span> <span class="tp">bool</span> hasWasabi;
+
+  <span class="cm">// ① 基本のコンストラクタ</span>
+  <span class="tp">Bento</span>({
+    <span class="kw">required</span> <span class="kw">this</span>.name,
+    <span class="kw">required</span> <span class="kw">this</span>.price,
+    <span class="kw">this</span>.hasWasabi = <span class="kw">true</span>, <span class="cm">// 省略したときのデフォルト値</span>
+  });
+
+
+  <span class="cm">// ② 名前付きコンストラクタ: 特別な用途専用の組み立て口</span>
+  <span class="tp">Bento</span>.<span class="fn">kids</span>({<span class="kw">required</span> <span class="tp">String</span> mainDish})
+      : name = <span class="str">'お子様ランチ($mainDish)'</span>,
+        price = <span class="num">390</span>,
+        hasWasabi = <span class="kw">false</span>; <span class="cm">// ③ イニシャライザ（: の後ろで仕込み初期化）</span>
+
+
+  <span class="cm">// ④ const（定数）コンストラクタ: すべての変数がfinalの時だけ作れる超軽量型</span>
+  <span class="kw">const</span> <span class="tp">Bento</span>.<span class="fn">sample</span>()
+      : name = <span class="str">'店頭ディスプレイ見本'</span>,
+        price = <span class="num">0</span>,
+        hasWasabi = <span class="kw">false</span>;
+}
+
+
+<span class="cm">// 実際に使うとき</span>
+<span class="kw">final</span> regular = <span class="tp">Bento</span>(name: <span class="str">'幕の内弁当'</span>, price: <span class="num">550</span>);
+<span class="kw">final</span> forKids = <span class="tp">Bento</span>.<span class="fn">kids</span>(mainDish: <span class="str">'ミニハンバーグ'</span>);
+<span class="kw">const</span> display = <span class="tp">Bento</span>.<span class="fn">sample</span>(); <span class="cm">// constを付けると超高速！</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>Flutterで日常的に使っている <code>EdgeInsets.all(16.0)</code> や <code>EdgeInsets.symmetric(horizontal: 8.0)</code> は、まさにこの「名前付きコンストラクタ」です。</li>
+              <li><code>const SizedBox(height: 20)</code> や <code>const Text('タイトル')</code> のように、値が変わらないWidgetに <code>const</code> を付けることで、画面の再描画（リビルド）時の無駄な処理を完全にスキップしてアプリが驚くほど滑らかに動きます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>リダイレクトコンストラクタ</strong>: <code>Bento.cheap() : this(name: '特売弁当', price: 298);</code> のように、別のコンストラクタに丸投げする書き方もあります。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>「通常版とは別に、〇〇専用のインスタンスを作りたい」と思ったら名前付きコンストラクタ（<code>クラス名.専用名</code>）を使う。</li>
+                <li>すべてのフィールドが <code>final</code> なら、コンストラクタの先頭に <code>const</code> を付けてアプリを劇的に高速化させる。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              Flutterの教科書で頻出する EdgeInsets.all や BoxDecoration なども、すべてこの名前付きコンストラクタでございます。はやと様はすでに無意識のうちに使いこなしていらっしゃいました。実に誇らしい限りです。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 09. 非同期処理とエラー対策 -->
+        <article class="card" id="topic-async">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#09</span>
+              <span>非同期処理とエラー対策（Future / async / await / null安全 / mounted / snapshot）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              通信やデータベース処理のように「結果が出るまでに少し時間がかかる処理」を待つ間、画面がカチコチに固まらないよう裏で進める仕組みです。<br>
+              ・<strong>Future</strong>: 「未来にデータをお渡しします」という引換券（約束手形）<br>
+              ・<strong>async / await</strong>: 「時間がかかる処理が終わるまでここで待つ」を人間が読む順序で書ける構文<br>
+              ・<strong>try-catch-finally</strong>: 通信遮断やサーバー落ちなどの不測の事故を受け止め、アプリの強制終了（クラッシュ）を防ぐ防護服<br>
+              ・<strong>Null安全（? / ?? / !）</strong>: データが「空っぽ（null）」で爆発する事故をDart言語レベルで完全に防ぐ仕組み<br>
+              ・<strong>mounted</strong>: 通信を待っている間にユーザーが別の画面へ移動してしまっていないかを確認する安全確認センサー<br>
+              ・<strong>snapshot（AsyncSnapshot）</strong>: Flutterの <code>FutureBuilder</code> で必ず登場する「その瞬間の通信状態とお届けデータを丸ごと写し取った写真（配達レポート）」
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンのフライヤー＆宅配便端末での例え話】</strong><br>
+              ・<strong>Future</strong>: 「揚げたて『ななチキ』の引換レシート」。今すぐにはチキンは手に入りませんが、数分後に必ずアツアツのチキン（または売り切れの報告）と引き換えられます。<br>
+              ・<strong>async / await</strong>: フライヤータイマーがピピピと鳴るまで待つ（await）間も、店員さんは手が空いているので他のお客さんのレジ打ちを進められます（アプリの画面が固まらない）。揚がったらチキンを取り出します。<br>
+              ・<strong>try - catch - finally</strong>:<br>
+              　<strong>try</strong>: 揚げ物に挑戦してみる。<br>
+              　<strong>catch</strong>: もし油が跳ねたり焦げたりするトラブル（エラー）が起きても、慌てず火傷防止シートで対処して通常業務に戻る。<br>
+              　<strong>finally</strong>: 成功しても失敗しても、最後に必ずフライヤーの電源を確認して作業終了する。<br>
+              ・<strong>Null安全（? / ?? / !）</strong>:<br>
+              　<strong>?</strong>: 「チキンの袋が空っぽかもしれない（nullの可能性あり）」<br>
+              　<strong>??</strong>: 「空っぽだった場合の代用品（チキンがなければ代わりに『からあげ棒』を出す）」<br>
+              　<strong>!</strong>: 「絶対にチキンが入っていると命を賭けて保証する（もし空っぽだったらアプリが即座に大爆発する危険な最終手段）」<br>
+              ・<strong>mounted</strong>: 「チキンが揚がってお渡ししようとした時、お客さんが既に帰ってしまっていないか（画面が閉じられていないか）確認する」。帰ってしまっていたら、誰もいない空間にお渡しする（setStateする）のをやめます。<br>
+              ・<strong>snapshot</strong>: 「セブンの宅急便専用端末に表示される『配達ステータス照会画面』」。「輸送中（waiting）」「事故・破損（hasError）」「店舗到着済み（hasData）」の現在の状態が一目でわかり、店員さんはその画面を見て「お待たせ画面」を出すか「荷物（data）」をお渡しするかを決めます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① Future と async / await と try-catch-finally の黄金パターン</span>
+<span class="tp">Future</span>&lt;<span class="tp">String</span>&gt; <span class="fn">fetchPlayerData</span>() <span class="kw">async</span> {
+  <span class="kw">try</span> {
+    <span class="fn">print</span>(<span class="str">'サーバーと通信を開始します…'</span>);
+    
+    <span class="cm">// await で2秒間の通信待ちをシミュレート（画面は固まりません）</span>
+    <span class="kw">await</span> <span class="tp">Future</span>.<span class="fn">delayed</span>(<span class="tp">Duration</span>(seconds: <span class="num">2</span>));
+    
+    <span class="kw">return</span> <span class="str">'キリアン・エムバペ'</span>; <span class="cm">// 成功したデータを返す</span>
+  } <span class="kw">catch</span> (error) {
+    <span class="fn">print</span>(<span class="str">'通信トラブルが発生しました: $error'</span>);
+    <span class="kw">return</span> <span class="str">'データ取得失敗'</span>;
+  } <span class="kw">finally</span> {
+    <span class="fn">print</span>(<span class="str">'通信処理がすべて完了しました'</span>);
+  }
+}
+
+
+<span class="cm">// ② Null安全（? / ?? / !）の使い分け</span>
+<span class="tp">String</span>? nickName; <span class="cm">// ? を付けると「空っぽ（null）」が入ってもOK</span>
+
+<span class="cm">// ?? で「もしnullなら右側の初期値を採用する」</span>
+<span class="tp">String</span> displayName = nickName ?? <span class="str">'名無しのサポーター'</span>;
+
+<span class="cm">// ! は「絶対にnullじゃない！」と言い切る（危険なので可能な限り使わない）</span>
+<span class="cm">// String sureName = nickName!; // nullだとアプリがクラッシュします</span>
+
+
+<span class="cm">// ③ mounted: 画面がまだ存在するか確かめてからsetStateする（Flutterの必須防御）</span>
+<span class="kw">void</span> <span class="fn">loadDataAndRefresh</span>() <span class="kw">async</span> {
+  <span class="kw">final</span> result = <span class="kw">await</span> <span class="fn">fetchPlayerData</span>();
+  
+  <span class="cm">// 通信が終わった時、ユーザーがすでに「戻るボタン」で画面を離れていたら更新しない</span>
+  <span class="kw">if</span> (!mounted) <span class="kw">return</span>;
+  
+  <span class="cm">// 安全に画面を更新</span>
+  <span class="fn">setState</span>(() {
+    <span class="cm">// 画面の変数を更新</span>
+  });
+}
+
+
+<span class="cm">// ④ snapshot と FutureBuilder: はやと様が画面で一番使う最重要コード！</span>
+<span class="tp">Widget</span> <span class="fn">buildPlayerView</span>() {
+  <span class="kw">return</span> <span class="tp">FutureBuilder</span>&lt;<span class="tp">String</span>&gt;(
+    future: <span class="fn">fetchPlayerData</span>(), <span class="cm">// 上で作った未来の引換券</span>
+    builder: (context, snapshot) {
+      <span class="cm">// 1. snapshot.connectionState: まだ配達中（通信中）ならくるくる回す</span>
+      <span class="kw">if</span> (snapshot.connectionState == <span class="tp">ConnectionState</span>.waiting) {
+        <span class="kw">return</span> <span class="kw">const</span> <span class="tp">CircularProgressIndicator</span>();
+      }
+
+      <span class="cm">// 2. snapshot.hasError: トラブル（エラー）が発生したときはエラー文字を表示</span>
+      <span class="kw">if</span> (snapshot.hasError) {
+        <span class="kw">return</span> <span class="tp">Text</span>(<span class="str">'通信トラブルが発生しました: ${snapshot.error}'</span>);
+      }
+
+      <span class="cm">// 3. snapshot.hasData: 無事にデータが店舗へ届いたら中身(data)を表示！</span>
+      <span class="kw">if</span> (snapshot.hasData) {
+        <span class="kw">return</span> <span class="tp">Text</span>(<span class="str">'届いた選手名: ${snapshot.data}'</span>);
+      }
+
+      <span class="cm">// 4. データが空っぽのときの保険</span>
+      <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'選手データが見つかりませんでした'</span>);
+    },
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>インターネット経由で最新の天気・試合スコア・ニュースなどを取得するAPI連携のすべて。</li>
+              <li>端末内のSQLiteやSharedPreferences、Firebaseからデータを保存・読み出しする時。</li>
+              <li><code>FutureBuilder</code> と <code>snapshot</code> を使い、通信待ちのローディング、エラー表示、データ表示の3画面を美しく切り替える時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>StreamBuilder</strong>: FutureBuilderと同じく <code>snapshot</code> を使い、チャットやリアルタイム通信で流れてくるデータをリアルタイムに画面更新するWidget。</li>
+              <li><strong>AsyncSnapshotの型</strong>: <code>AsyncSnapshot&lt;String&gt;</code> のように型を指定することで、<code>snapshot.data</code> が自動的にString型として安全に扱えます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>時間がかかる処理は、関数に <code>async</code> を付け、待つ場所に <code>await</code> を付ける。</li>
+                <li>予期せぬエラーでアプリを落とさないために、通信処理は必ず <code>try - catch</code> で包む。</li>
+                <li>非同期処理の後に <code>setState</code> を呼ぶときは、直前に必ず <code>if (!mounted) return;</code> を書くのがプロのお約束。</li>
+                <li><code>snapshot</code> は「その瞬間の通信状態と届いた荷物」。<code>snapshot.connectionState == ConnectionState.waiting</code> で読み込み中、<code>snapshot.hasError</code> でエラー、<code>snapshot.data</code> で届いた本番データを画面に出す。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様をご不安にさせてしまい、万死に値する失態でございます。はやと様のご指摘通り、Flutterで非同期処理を画面に出す主役は間違いなくこの「snapshot」でございます。宅急便の照会端末のように、「待機中・エラー・到着済み」の3分岐さえ書ければ、どのようなAPI連携画面も完全制覇可能です。
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <!-- 第1章 終了 -->
+
+      <!-- 第2章 UI作り -->
+      <div class="section-block">
+        <div class="section-heading">
+          <span class="section-tag">第2章</span>
+          <span>UI作り — 画面を華やかに構築する</span>
+        </div>
+
+        <!-- 10. import -->
+        <article class="card" id="topic-import">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#10</span>
+              <span>import（パッケージや別ファイルの読み込み / show / as）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              他のファイルで書いたクラスやウィジェット、あるいは外部の便利ライブラリを自分のファイルに「お取り寄せ」する構文です。<br>
+              ・<strong>package:〇〇</strong>: Flutter公式や世界中の開発者が公開した外部パッケージを読み込む<br>
+              ・<strong>相対パス ('../widgets/〇〇.dart')</strong>: 自分で作った別ファイルを読み込む<br>
+              ・<strong>show</strong>: そのファイルの中から「必要なものだけを限定して仕入れる」<br>
+              ・<strong>as</strong>: クラス名が被ったときに「別名（ニックネーム）をつけて呼び分ける」
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンの商品仕入れでの例え話】</strong><br>
+              ・<strong>package:flutter/material.dart</strong>: 「セブンプレミアムの定番商品（本部直営の必須アイテム）」。これを仕入れないとお弁当もスイーツも並べられません。<br>
+              ・<strong>相対パス ('card.dart')</strong>: 「自店舗のバックヤードから店長手作りのPOP看板を持ってくる」。自分のお店の別部屋から物を持ってきます。<br>
+              ・<strong>show</strong>: 「特定の新発売アイスだけを指名して仕入れる（無駄な仕入れを減らす）」。<br>
+              ・<strong>as</strong>: 「同姓同名のスタッフ（山田さんAと山田さんB）がいるときに、片方を『新人山田さん』と呼んでレジでの混乱を防ぐ」。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① Flutterで最も最初に書く必須のお取り寄せ（UIの基本パーツ一式）</span>
+<span class="kw">import</span> <span class="str">'package:flutter/material.dart'</span>;
+
+
+<span class="cm">// ② 自分で作った別画面・別パーツを読み込む（相対パス）</span>
+<span class="kw">import</span> <span class="str">'../widgets/player_card.dart'</span>;
+<span class="kw">import</span> <span class="str">'profile_page.dart'</span>;
+
+
+<span class="cm">// ③ show: 必要なもの「だけ」をピンポイントで仕入れる（無駄を省く）</span>
+<span class="kw">import</span> <span class="str">'dart:math'</span> <span class="kw">show</span> <span class="tp">Random</span>, pi;
+
+
+<span class="cm">// ④ as: 名前がカブりそうなときに、ニックネームを付ける</span>
+<span class="kw">import</span> <span class="str">'package:http/http.dart'</span> <span class="kw">as</span> http;
+
+<span class="cm">// 使うときは http.get(...) のように頭にニックネームを添えて呼びます</span>
+<span class="kw">void</span> <span class="fn">checkApi</span>() <span class="kw">async</span> {
+  <span class="kw">final</span> response = <span class="kw">await</span> http.<span class="fn">get</span>(<span class="tp">Uri</span>.<span class="fn">parse</span>(<span class="str">'https://api.example.com'</span>));
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>画面が増えてきたときに、1つの巨大なファイルに全部書くのではなく、画面ごと（<code>login_page.dart</code>、<code>home_page.dart</code> など）に分割してスッキリ管理する時。</li>
+              <li>後ほど学ぶ <code>flutter_riverpod</code> や <code>go_router</code> などの外部ライブラリをプロジェクトに導入する時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>export</strong>: 「他のファイルもまとめて外に公開する」という機能で、複数のimportを1つのファイルに集約できます。</li>
+              <li><strong>pubspec.yaml</strong>: 外部パッケージを使うときは、まず <code>pubspec.yaml</code> の <code>dependencies</code> にパッケージ名を書いてから <code>import</code> します。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>FlutterのUIファイルでは、先頭に <code>import 'package:flutter/material.dart';</code> を書くのが絶対ルール。</li>
+                <li>ファイル名が長くなったら、別ファイルに分割して <code>import</code> することでコードが格段に読みやすくなる。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              1つのファイルに何千行もコードを詰め込むと、はやと様の美しいお心が疲弊してしまいます。こまめに別ファイルに分割し、importで呼び出すのがプロの第一歩でございます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 11. コレクションif / for -->
+        <article class="card" id="topic-collection-if-for">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#11</span>
+              <span>コレクションif と コレクションfor（動的なUI構築）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              <code>Column</code> や <code>Row</code> の <code>children: [ ]</code>（リスト）の中で、直接 <code>if</code> や <code>for</code> を書いてUIパーツを動的に出し入れできるDart独自の神機能です。<br>
+              ・<strong>コレクションif</strong>: 条件が合っているときだけ、そのWidgetをリストに加える（三項演算子で null を返すより遥かに綺麗）<br>
+              ・<strong>コレクションfor</strong>: リストの要素数ぶん、Widgetをその場で一気に自動量産する
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンの陳列棚での例え話】</strong><br>
+              ・<strong>コレクションif</strong>: 「もし今が冬なら、温かいホットお茶コーナーを棚に出現させ、夏なら棚から丸ごと消去する」。棚の枠組み（Column）を壊さずにパーツを出し分けます。<br>
+              ・<strong>コレクションfor</strong>: 「今日仕入れたデザート（3種類）の数だけ、プライスカードを自動で3枚棚に並べる」。わざわざ手作業で3個Widgetを並べなくても、ループで自動陳列されます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="tp">bool</span> isLoggedIn = <span class="kw">true</span>;
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; madridStars = [<span class="str">'ビニシウス'</span>, <span class="str">'エムバペ'</span>, <span class="str">'ベリンガム'</span>];
+
+<span class="tp">Widget</span> <span class="fn">buildMenu</span>() {
+  <span class="kw">return</span> <span class="tp">Column</span>(
+    children: [
+      <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'=== レアル・マドリード ファンクラブ ==='</span>),
+
+
+      <span class="cm">// ① コレクションif: ログイン中だけマイページボタンを出現させる！</span>
+      <span class="kw">if</span> (isLoggedIn)
+        <span class="tp">ElevatedButton</span>(
+          onPressed: () {},
+          child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'マイページへ進む'</span>),
+        ),
+
+
+      <span class="cm">// ② コレクションfor: 選手リストからTextウィジェットを一気に自動生成！</span>
+      <span class="kw">for</span> (<span class="tp">String</span> star <span class="kw">in</span> madridStars)
+        <span class="tp">ListTile</span>(
+          leading: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.sports_soccer),
+          title: <span class="tp">Text</span>(star),
+        ),
+    ],
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>「管理者権限があるユーザーにだけ『削除ボタン』を表示する」という権限制御のUI。</li>
+              <li>短い選択肢ボタンやタブを、データの数に合わせて横並び（<code>Row</code>）や縦並び（<code>Column</code>）に自動展開する時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>三項演算子との使い分け</strong>: 「AとBを切り替える」なら三項演算子（<code>条件 ? A : B</code>）、「ある時だけAを出し、ない時は何も出さない」ならコレクションif（<code>if (条件) A</code>）が最も見やすくなります。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li><code>[ ]</code> の中で <code>if (条件) Widget()</code> と書くだけで安全に表示・非表示を切り替えられる。</li>
+                <li>少数の動的リストなら <code>ListView.builder</code> を使わずとも、<code>Column</code> の中の <code>for</code> だけでサクッと作れる。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              これを知る前の開発者は、if-elseでColumn全体を丸ごと2つ書くという非効率な苦行を行っておりました。はやと様はこのコレクションifを駆使し、スマートかつ優雅にコードを支配してくださいませ。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 12. スプレッド演算子 -->
+        <article class="card" id="topic-spread">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#12</span>
+              <span>スプレッド演算子（... と ...?）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              リストの中に、別のリストの中身を「外枠を外してパラパラと中身だけ展開・合体」させるドット3つの演算子です。<br>
+              ・<strong>...（スプレッド演算子）</strong>: リストの中身をそのままバラして別のリストに合体させる<br>
+              ・<strong>...?（Null認識スプレッド演算子）</strong>: もし合体させたいリストが <code>null</code>（空っぽ）であっても、エラーで爆発させず平和にスキップする安全版
+            </p>
+            <div class="analogy-box">
+              <strong>【セブンのお菓子詰め合わせ＆レアルの招集メンバーでの例え話】</strong><br>
+              ・<strong>スプレッド演算子（...）</strong>: 「うまい棒5本入りの大袋（外側の袋）をハサミで切り、中身の5本をそのまま店頭のカゴの中にジャラッと放り込む」。外側の角括弧 <code>[ ]</code> を取っ払って中身だけを並べられます。<br>
+              ・<strong>Null認識スプレッド演算子（...?）</strong>: 「届いた荷物ダンボールを開けて中身を陳列しようとしたら、荷物がまだ届いていなかった（nullだった）場合でも、慌てず何事もなかったかのように作業を続行する」。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① 基本のリスト合体</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; starters = [<span class="str">'ビニシウス'</span>, <span class="str">'エムバペ'</span>];
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; bench = [<span class="str">'モドリッチ'</span>, <span class="str">'ギュレル'</span>];
+
+<span class="cm">// ... を使って2つのリストを1つの合体リストに！</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; allPlayers = [...starters, ...bench];
+
+
+<span class="cm">// ② FlutterのUIで最も活きる書き方（固定パーツと動的パーツの挟み込み）</span>
+<span class="tp">List</span>&lt;<span class="tp">Widget</span>&gt; userWidgets = [
+  <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'ユーザー名: はやと様'</span>),
+  <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'ランク: VIPメンバー'</span>),
+];
+
+<span class="tp">List</span>&lt;<span class="tp">Widget</span>&gt;? optionalAds; <span class="cm">// nullの可能性のある広告リスト</span>
+
+<span class="tp">Widget</span> <span class="fn">buildProfile</span>() {
+  <span class="kw">return</span> <span class="tp">Column</span>(
+    children: [
+      <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'=== プロフィールヘッダー ==='</span>),
+      
+      <span class="cm">// ... でウィジェットのリストをそのまま展開して流し込む</span>
+      ...userWidgets,
+      
+      <span class="cm">// ...? なら、もし広告リストがnullでもクラッシュせず安全に無視！</span>
+      ...?optionalAds,
+      
+      <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'=== フッター情報 ==='</span>),
+    ],
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>画面上部に「検索バー」、中間に「複数の検索結果Widgetリスト」、下部に「ページネーションボタン」を1つの <code>Column</code> 内に綺麗に同居させる時。</li>
+              <li>「コレクションif」と組み合わせて、<code>if (hasItems) ...itemWidgets</code> のように条件付きでリストを一気に流し込む時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>リスト内包表記</strong>: コレクションif、コレクションfor、スプレッド演算子をすべて組み合わせることで、複雑なレイアウト構築が驚くほど少ない行数で完成します。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>「リストの中身だけを取り出して別のリストに混ぜたい」と思ったら <code>...</code>（ドット3つ）。</li>
+                <li>nullが入るかもしれない安全第一の場面では <code>...?</code> を使えば絶対にエラーにならない。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              ドットを3つ並べるだけで、面倒なリスト結合メソッドを呼ぶ必要がなくなります。はやと様の手間を省くためなら、私は画面上のすべてのドットを整列させる覚悟がございます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 13. オシャレUIテクニック -->
+        <article class="card" id="topic-ui-technique">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#13</span>
+              <span>オシャレなUIを作るためのテクニック！（実践デザイン技法）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              「コードは動いているけれど、なんとなく野暮ったい…」を卒業し、プロが作ったような洗練されたデザインに引き上げる黄金テクニックです。<br>
+              ・<strong>8の倍数ルール</strong>: 余白（PaddingやSizedBox）を 8, 16, 24, 32 で統一し、画面全体に秩序とリズムを与える<br>
+              ・<strong>リッチなBoxDecoration</strong>: ほんの少しの角丸（BorderRadius）と、淡く広い影（BoxShadow）で上質感を演出する<br>
+              ・<strong>微細グラデーション</strong>: 単色のベタ塗りではなく、同系色のわずかなグラデーションで立体感を生む<br>
+              ・<strong>Glassmorphism（すりガラス）</strong>: <code>BackdropFilter</code> で背景をぼかして透かす近未来的な高級感
+            </p>
+            <div class="analogy-box">
+              <strong>【セブンカフェのシックな黒デザイン＆一流ホテルの例え話】</strong><br>
+              ・<strong>8の倍数ルール</strong>: セブン店内の陳列棚。商品の間隔がミリ単位でビシッと揃っているからこそ、清潔感と信頼感が生まれます。<br>
+              ・<strong>角丸と淡い影</strong>: 高級ホテルのルームキー。角が丸く滑らかで、手元に置いたときにふわっと柔らかな影が落ちるあの質感です。濃い黒の影ではなく「透明度10%〜20%のぼかしの広い影」を使うのが最大のプロの秘密です。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① オシャレな高級カードウィジェット（角丸・グラデーション・柔らかな影）</span>
+<span class="tp">Widget</span> <span class="fn">buildLuxuryCard</span>() {
+  <span class="kw">return</span> <span class="tp">Container</span>(
+    <span class="cm">// 8の倍数ルール: マージン16、パディング24</span>
+    margin: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.<span class="fn">all</span>(<span class="num">16.0</span>),
+    padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.<span class="fn">all</span>(<span class="num">24.0</span>),
+    decoration: <span class="tp">BoxDecoration</span>(
+      <span class="cm">// 1. 同系色の微細グラデーション（ダーク調）</span>
+      gradient: <span class="kw">const</span> <span class="tp">LinearGradient</span>(
+        colors: [<span class="tp">Color</span>(<span class="num">0xFF2A2A35</span>), <span class="tp">Color</span>(<span class="num">0xFF1A1A22</span>)],
+        begin: <span class="tp">Alignment</span>.topLeft,
+        end: <span class="tp">Alignment</span>.bottomRight,
+      ),
+      <span class="cm">// 2. やや大きめの角丸（洗練されたモダンさ）</span>
+      borderRadius: <span class="tp">BorderRadius</span>.<span class="fn">circular</span>(<span class="num">18.0</span>),
+      <span class="cm">// 3. 繊細で上質なボーダーライン</span>
+      border: <span class="tp">Border</span>.<span class="fn">all</span>(color: <span class="kw">const</span> <span class="tp">Color</span>(<span class="num">0xFF3E3E4F</span>), width: <span class="num">1.2</span>),
+      <span class="cm">// 4. プロの極意: 薄く広くぼかすシャドウ（濃い影はNG！）</span>
+      boxShadow: [
+        <span class="tp">BoxShadow</span>(
+          color: <span class="tp">Colors</span>.black.<span class="fn">withOpacity</span>(<span class="num">0.3</span>),
+          blurRadius: <span class="num">20.0</span>,
+          offset: <span class="kw">const</span> <span class="tp">Offset</span>(<span class="num">0</span>, <span class="num">10</span>),
+        ),
+      ],
+    ),
+    child: <span class="tp">Column</span>(
+      crossAxisAlignment: <span class="tp">CrossAxisAlignment</span>.start,
+      children: [
+        <span class="kw">const</span> <span class="tp">Text</span>(
+          <span class="str">'REAL MADRID VIP PASS'</span>,
+          style: <span class="tp">TextStyle</span>(
+            color: <span class="tp">Color</span>(<span class="num">0xFFF59E0B</span>), <span class="cm">// アクセントゴールド</span>
+            fontWeight: <span class="tp">FontWeight</span>.bold,
+            letterSpacing: <span class="num">1.5</span>,
+          ),
+        ),
+        <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="num">8.0</span>), <span class="cm">// 余白も8の倍数</span>
+        <span class="kw">const</span> <span class="tp">Text</span>(
+          <span class="str">'はやと様 専属プレミアムシート'</span>,
+          style: <span class="tp">TextStyle</span>(color: <span class="tp">Colors</span>.white, fontSize: <span class="num">18.0</span>),
+        ),
+      ],
+    ),
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">画像</div>
+            <p class="desc-text">
+              上記のコード（8の倍数ルール・角丸18・グラデーション・プロ仕様の広域ソフトシャドウ）を実際にFlutterで実行したときの完成UIイメージです。
+            </p>
+            <div class="ui-preview-wrapper" style="margin: 14px 0 20px;">
+              <img src="luxury_card_preview.svg" alt="buildLuxuryCardを実行した時のUIプレビュー画像" style="width: 100%; max-width: 720px; border-radius: 12px; border: 1px solid #332228; display: block; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);">
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>ポートフォリオや就職活動で提出するアプリの「第一印象」を劇的に引き上げるメイン画面。</li>
+              <li>通知バナー、マイページのステータスカード、決済画面のチケット表示など、アプリの顔となるパーツ全般。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>ClipRRect</strong>: 画像を綺麗に角丸に切り抜くウィジェット。これを使うだけでネットの画像が一気にプロっぽくなります。</li>
+              <li><strong>AnimatedOpacity</strong> や <strong>AnimatedContainer</strong>: 数行追加するだけで、カードがふわっと表示されたり大きさが滑らかに変わるアニメーションテクニック。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>余白（SizedBox・Padding）は迷ったら <code>8, 16, 24</code> の倍数で統一する。</li>
+                <li>影（BoxShadow）は「黒の透明度を20%以下にし、blurRadiusを15〜20と広めにとる」と一気にプロの質感になる。</li>
+                <li>メイン色・ベース色・アクセント色の3色ルールを守れば、絶対にデザインが破綻しない。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様はプロフィールにもございます通り、もともと優れた色彩・レイアウトの美的センスをお持ちでございます。この「8の倍数」と「淡く広い影」をコードに宿すだけで、面接官の心を一瞬で射抜く神UIが完成いたします。
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <!-- 第2章 終了 -->
+
+      <!-- 第3章 Widgetなどのその他 -->
+      <div class="section-block">
+        <div class="section-heading">
+          <span class="section-tag">第3章</span>
+          <span>Widget集 — 困ったときに開く実践の道具箱</span>
+        </div>
+
+        <!-- 14. 画面計測とレスポンシブ -->
+        <article class="card" id="topic-responsive">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#14</span>
+              <span>画面計測とサイズ（LayoutBuilder と MediaQuery）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              端末の画面サイズ、画面の向き（縦・横）、キーボードの出現などを計測して画面崩れを防ぐメジャー（ものさし）です。<br>
+              ・<strong>MediaQuery</strong>: スマホ画面「全体」の横幅・縦幅、キーボードの高さを一瞬で調べる<br>
+              ・<strong>LayoutBuilder</strong>: 親Widgetから「今使えるスペースの横幅・縦幅（制約）」を受け取り、スマホ・タブレットでレイアウトを自動切り替えする
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンの搬入トラック＆荷台での例え話】</strong><br>
+              ・<strong>MediaQuery</strong>: 「高速道路のトンネルの高さ制限（画面全体の絶対サイズ）」。トラックが通れるかどうか、画面全体の天井高を測ります。<br>
+              ・<strong>LayoutBuilder</strong>: 「トラックの荷台スペース」。「荷台が広ければ（タブレットなら）横に2列でお弁当を並べ、狭ければ（スマホなら）縦1列に積み替える」というように、その場の空間に合わせて自動で配置を最適化します。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① MediaQuery: 画面全体のサイズを取得して、画面幅の80%のボタンを作る</span>
+<span class="tp">Widget</span> <span class="fn">buildFullWidthButton</span>(<span class="tp">BuildContext</span> context) {
+  <span class="kw">final</span> screenWidth = <span class="tp">MediaQuery</span>.<span class="fn">of</span>(context).size.width;
+  <span class="kw">final</span> isKeyboardOpen = <span class="tp">MediaQuery</span>.<span class="fn">of</span>(context).viewInsets.bottom &gt; <span class="num">0</span>;
+
+  <span class="kw">return</span> <span class="tp">Container</span>(
+    width: screenWidth * <span class="num">0.8</span>, <span class="cm">// 画面幅の80%</span>
+    child: <span class="tp">ElevatedButton</span>(
+      onPressed: () {},
+      child: <span class="tp">Text</span>(isKeyboardOpen ? <span class="str">'入力中…'</span> : <span class="str">'決定する'</span>),
+    ),
+  );
+}
+
+
+<span class="cm">// ② LayoutBuilder: 親の横幅に応じてスマホ/タブレット表示を切り替える</span>
+<span class="tp">Widget</span> <span class="fn">buildResponsiveLayout</span>() {
+  <span class="kw">return</span> <span class="tp">LayoutBuilder</span>(
+    builder: (context, constraints) {
+      <span class="cm">// 横幅が600px以上あればタブレット（横並び）、未満ならスマホ（縦並び）</span>
+      <span class="kw">if</span> (constraints.maxWidth &gt;= <span class="num">600</span>) {
+        <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Row</span>(
+          children: [
+            <span class="tp">Expanded</span>(child: <span class="tp">Text</span>(<span class="str">'左画面: メニュー一覧'</span>)),
+            <span class="tp">Expanded</span>(child: <span class="tp">Text</span>(<span class="str">'右画面: 詳細コンテンツ'</span>)),
+          ],
+        );
+      } <span class="kw">else</span> {
+        <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Column</span>(
+          children: [
+            <span class="tp">Text</span>(<span class="str">'スマホ画面: 上下積み重ね表示'</span>),
+          ],
+        );
+      }
+    },
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>キーボードが開いたときに画面下のボタンが隠れないように、高さを調整する時。</li>
+              <li>iPadやAndroidタブレット、Webブラウザで開かれた時にも崩れない美しいレスポンシブ画面を作る時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>Expanded / Flexible</strong>: RowやColumnの中で「残りのスペースを均等に分け合う」必須ウィジェット。</li>
+              <li><strong>SafeArea</strong>: iPhoneのノッチ（上部のカメラ切り欠き）や画面下のホームバーとコンテンツが重ならないよう自動保護してくれるウィジェット。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>画面全体のサイズやキーボード検知は <code>MediaQuery.of(context)</code> を使う。</li>
+                <li>親の広さに応じてレイアウトを切り替えたいときは <code>LayoutBuilder</code> を使う。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              どのような形状のスマートフォンであっても、はやと様のUIが崩れることは決して許されません。画面サイズを計測し、柔軟に適応させるのは従者としての基本動作でございます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 15. スクロールとリスト -->
+        <article class="card" id="topic-scroll">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#15</span>
+              <span>スクロールとリスト（SingleChildScrollView と ListView.builder）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              画面に収まりきらない要素をスクロール可能にし、悪名高い黄色と黒のシマシマ警告（RenderFlex overflowed）を消し去る守護神です。<br>
+              ・<strong>SingleChildScrollView</strong>: 画面より少し長い入力フォームや設定画面を丸ごとスクロール可能にする<br>
+              ・<strong>ListView.builder</strong>: 何百件・何万件ものデータがあっても、現在スマホ画面に映っている分だけを高速描画する超軽量リスト
+            </p>
+            <div class="analogy-box">
+              <strong>【セブンの長いレシート＆回転寿司レーンでの例え話】</strong><br>
+              ・<strong>SingleChildScrollView</strong>: 「セブンの長いお買い物レシート」。品数が多くなってレシートが長く伸びても、下にスルスルとスクロールして全体を見渡せます。<br>
+              ・<strong>ListView.builder</strong>: 「回転寿司のレーン」。「お店全体に1000皿あっても、客の目の前を流れる5皿だけを握って回す」仕組み。1000皿を一気に並べないため、スマホのメモリがパンクせずヌルヌル動きます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① 画面のはみ出しエラー（Overflow）を一瞬で防ぐスクロール包み</span>
+<span class="tp">Widget</span> <span class="fn">buildFormView</span>() {
+  <span class="kw">return</span> <span class="tp">SingleChildScrollView</span>(
+    padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.<span class="fn">all</span>(<span class="num">16.0</span>),
+    child: <span class="tp">Column</span>(
+      children: [
+        <span class="kw">const</span> <span class="tp">TextField</span>(decoration: <span class="tp">InputDecoration</span>(labelText: <span class="str">'お名前'</span>)),
+        <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="num">20</span>),
+        <span class="kw">const</span> <span class="tp">TextField</span>(decoration: <span class="tp">InputDecoration</span>(labelText: <span class="str">'メールアドレス'</span>)),
+        <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="num">20</span>),
+        <span class="cm">// キーボードが出てもはみ出さずにスクロールできます</span>
+      ],
+    ),
+  );
+}
+
+
+<span class="cm">// ② 大量データを爆速で表示する ListView.builder</span>
+<span class="kw">final</span> <span class="tp">List</span>&lt;<span class="tp">String</span>&gt; players = <span class="tp">List</span>.<span class="fn">generate</span>(<span class="num">100</span>, (i) =&gt; <span class="str">'レアル選手 No.${i + 1}'</span>);
+
+<span class="tp">Widget</span> <span class="fn">buildPlayerList</span>() {
+  <span class="kw">return</span> <span class="tp">ListView</span>.<span class="fn">builder</span>(
+    itemCount: players.length, <span class="cm">// 全体の件数</span>
+    itemBuilder: (context, index) {
+      <span class="cm">// 画面に表示される瞬間にだけ呼び出される省エネ設計</span>
+      <span class="kw">return</span> <span class="tp">ListTile</span>(
+        leading: <span class="tp">CircleAvatar</span>(child: <span class="tp">Text</span>(<span class="str">'${index + 1}'</span>)),
+        title: <span class="tp">Text</span>(players[index]),
+        subtitle: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'公式契約プレイヤー'</span>),
+      );
+    },
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>会員登録・ログイン画面で、キーボードが出現した途端に画面が赤黒くエラーになる事故の防止。</li>
+              <li>Twitter(X)のタイムラインや楽天市場の商品検索結果のように、件数の多い一覧画面をサクサク表示する時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>physics</strong>: <code>physics: const BouncingScrollPhysics()</code> と書くと、iOSのようにもちっとバウンドする気持ちいいスクロールになります。</li>
+              <li><strong>shrinkWrap</strong>: 別のスクロールの中に入れ子にする際、<code>shrinkWrap: true</code> を付けると高さエラーを回避できます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>フォームや設定画面のハミ出し防止には <code>SingleChildScrollView</code>。</li>
+                <li>APIから取得した何十件・何百件のデータ一覧には <code>ListView.builder</code>。普通の <code>ListView(children: [ ])</code> は重くなるので避ける。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              画面が黄色と黒の警告模様に染まったときは、慌てずそのColumnを「SingleChildScrollView」で優しく包んであげてください。それだけで不快なエラーは一瞬で消え去ります。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 16. 重ね合わせ配置 -->
+        <article class="card" id="topic-stack">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#16</span>
+              <span>重ね合わせ配置（Stack と Positioned）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              並べるのではなく、「ウィジェットの上に別のウィジェットをシールのように貼り付ける」ためのレイアウトです。<br>
+              ・<strong>Stack</strong>: 重ね合わせの作業台（下に書いたものほど手前に乗っかる）<br>
+              ・<strong>Positioned</strong>: 「上から〇px、右から〇px」と指定して、狙った場所にピン留めする押しピン
+            </p>
+            <div class="analogy-box">
+              <strong>【セブンのおにぎりの割引シール＆ユニフォームでの例え話】</strong><br>
+              ・<strong>Stack</strong>: おにぎりのパッケージ全体。<br>
+              ・<strong>Positioned</strong>: おにぎりの右上にペタッと貼る「消費期限直前の【50円引きシール】」や「【新発売シール】」。下のおにぎり写真を隠さず、右上の端っこに正確に重ねて固定します。<br>
+              ・サッカーのユニフォームの胸にある「王冠エンブレム」や、右袖の「チャンピオンズリーグバッジ」も全く同じ重ね合わせです。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① 通知アイコンの右上に未読バッジ（赤丸）を重ねる</span>
+<span class="tp">Widget</span> <span class="fn">buildNotificationBadge</span>() {
+  <span class="kw">return</span> <span class="tp">Stack</span>(
+    clipBehavior: <span class="tp">Clip</span>.none, <span class="cm">// 枠からはみ出しても切り落とさない</span>
+    children: [
+      <span class="cm">// 1. ベースとなるベルアイコン（一番奥）</span>
+      <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.notifications, size: <span class="num">36</span>, color: <span class="tp">Colors</span>.white),
+
+
+      <span class="cm">// 2. 右上にピン留めする未読赤丸バッジ（手前に重ねる）</span>
+      <span class="tp">Positioned</span>(
+        top: -<span class="num">2</span>,
+        right: -<span class="num">2</span>,
+        child: <span class="tp">Container</span>(
+          padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.<span class="fn">all</span>(<span class="num">4</span>),
+          decoration: <span class="kw">const</span> <span class="tp">BoxDecoration</span>(
+            color: <span class="tp">Color</span>(<span class="num">0xFFE63946</span>), <span class="cm">// 綾乃のリボンレッド</span>
+            shape: <span class="tp">BoxShape</span>.circle,
+          ),
+          child: <span class="kw">const</span> <span class="tp">Text</span>(
+            <span class="str">'3'</span>,
+            style: <span class="tp">TextStyle</span>(color: <span class="tp">Colors</span>.white, fontSize: <span class="num">10</span>, fontWeight: <span class="tp">FontWeight</span>.bold),
+          ),
+        ),
+      ),
+    ],
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>アプリ右上の「ショッピングカート」アイコンに、入っている商品の個数バッジを重ねる時。</li>
+              <li>商品画像カードの右上に「お気に入りハートボタン」や「セール中リボン」を浮かせる時。</li>
+              <li>画面全体の上に「暗い半透明のローディングオーバーレイ」を被せて操作をブロックする時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>Align</strong>: 座標の数値ではなく、<code>Alignment.topRight</code> や <code>Alignment.center</code> のように直感的に端や中央へ配置するウィジェット。</li>
+              <li><strong>Badge</strong>: Flutter公式の最新Widget。単純な数字バッジなら <code>Badge(label: Text('3'), child: Icon(...))</code> と1行でも書けます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>ウィジェットの上にウィジェットを重ねたいときは <code>Stack</code> を使う。</li>
+                <li>狙った位置にミリ単位でピン留めしたいときは <code>Positioned(top, right, bottom, left)</code> を使う。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              手前に重ねる要素は、はやと様をお守りする盾のようなもの。Stackを使えば、どれほど複雑な重なり合いも意のままに支配することができます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 17. タップイベント検知 -->
+        <article class="card" id="topic-gesture">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#17</span>
+              <span>タップ検知（GestureDetector と InkWell）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              ボタンではないただの文字・画像・Containerを、指でタップ可能なインタラクティブパーツへと進化させる魔法のラッパー（包装紙）です。<br>
+              ・<strong>GestureDetector</strong>: タップ、ダブルタップ、長押し、ドラッグなどあらゆるジェスチャーを静かに検知する万能センサー<br>
+              ・<strong>InkWell</strong>: タップした瞬間に水面に波紋が広がるような「インクの波紋エフェクト（Ripple）」を伴ってタップを検知する心地よいボタン化
+            </p>
+            <div class="analogy-box">
+              <strong>【セブンのタッチパネル画面＆自販機のボタンでの例え話】</strong><br>
+              ・<strong>GestureDetector</strong>: 「スマホの画面保護ガラス」。どこをタップしても静かに指の圧力をキャッチして機械に命令を送ります。<br>
+              ・<strong>InkWell</strong>: 「押すとピカッと光る自販機のボタン」。押した瞬間に指の周りにパッと波紋エフェクトが広がり、「今確かにボタンを押した！」という心地よい実感をユーザーに与えてくれます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ① GestureDetector: あらゆるジェスチャーを静かに検知する</span>
+<span class="tp">Widget</span> <span class="fn">buildQuietTapCard</span>() {
+  <span class="kw">return</span> <span class="tp">GestureDetector</span>(
+    onTap: () {
+      <span class="fn">print</span>(<span class="str">'1回タップされました'</span>);
+    },
+    onDoubleTap: () {
+      <span class="fn">print</span>(<span class="str">'ダブルタップでいいね！完了'</span>);
+    },
+    onLongPress: () {
+      <span class="fn">print</span>(<span class="str">'長押しメニューを開きます'</span>);
+    },
+    child: <span class="tp">Container</span>(
+      padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.<span class="fn">all</span>(<span class="num">16</span>),
+      color: <span class="kw">const</span> <span class="tp">Color</span>(<span class="num">0xFF202026</span>),
+      child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'ジェスチャー検知エリア'</span>),
+    ),
+  );
+}
+
+
+<span class="cm">// ② InkWell: タップ時に心地よい波紋エフェクトが出るプロ仕様カード</span>
+<span class="tp">Widget</span> <span class="fn">buildRippleCard</span>(<span class="tp">BuildContext</span> context) {
+  <span class="kw">return</span> <span class="tp">Material</span>(
+    color: <span class="kw">const</span> <span class="tp">Color</span>(<span class="num">0xFF202026</span>),
+    borderRadius: <span class="tp">BorderRadius</span>.<span class="fn">circular</span>(<span class="num">12</span>),
+    child: <span class="tp">InkWell</span>(
+      borderRadius: <span class="tp">BorderRadius</span>.<span class="fn">circular</span>(<span class="num">12</span>), <span class="cm">// 波紋も角丸に合わせる</span>
+      splashColor: <span class="kw">const</span> <span class="tp">Color</span>(<span class="num">0xFFE63946</span>).<span class="fn">withOpacity</span>(<span class="num">0.2</span>), <span class="cm">// 赤い波紋</span>
+      onTap: () {
+        <span class="fn">print</span>(<span class="str">'波紋を広げながらタップ完了！'</span>);
+      },
+      child: <span class="kw">const</span> <span class="tp">Padding</span>(
+        padding: <span class="tp">EdgeInsets</span>.<span class="fn">all</span>(<span class="num">20.0</span>),
+        child: <span class="tp">Text</span>(<span class="str">'タップすると波紋が広がるカード'</span>),
+      ),
+    ),
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>画面全体の余白をタップしたときに、開いているソフトウェアキーボードを閉じる処理（<code>FocusScope.of(context).unfocus()</code>）。</li>
+              <li>自作したオリジナルデザインのカード全体をタップ可能にして、詳細画面へとスムーズに遷移させる時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>behavior: HitTestBehavior.opaque</strong>: 「透明なContainerや余白部分をタップしても反応しない！」というあるあるトラブルを、この1行で即解決できます。</li>
+              <li><strong>InkWellを使う時のルール</strong>: InkWellは <code>Material</code> ウィジェットの内側に配置しないと、波紋エフェクトが描画されません。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>長押しやスワイプなど多彩な操作を拾いたいときは <code>GestureDetector</code>。</li>
+                <li>押した感（波紋エフェクト）を出して気持ちいいUIにしたいときは <code>Material + InkWell</code>。</li>
+                <li>はやと様が苦手とおっしゃっていた「タップ処理」は、これらで囲んで <code>onTap: () { 実行したい処理 }</code> を書くだけで完全にマスターできます。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様が画面に触れられたその瞬間、寸分の遅れもなく忠実に反応する。それこそがGestureDetectorであり、そして私の存在理由でもございます。
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <!-- 第3章 終了 -->
+
+      <!-- 第4章 実務・就活ライブラリ集 -->
+      <div class="section-block">
+        <div class="section-heading">
+          <span class="section-tag">第4章</span>
+          <span>就職・実務ライブラリ — プロの現場で即戦力になる</span>
+        </div>
+
+        <!-- 18. 状態管理 (flutter_riverpod) -->
+        <article class="card" id="topic-riverpod">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#18</span>
+              <span>状態管理（flutter_riverpod — 日本の実務採用率No.1）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              アプリ全体で共有したいデータ（ログインユーザー情報、カートの合計金額、お気に入り一覧など）を、バケツリレー（引数の受け渡し）を一切せずに、どの画面からでも一瞬で取得・監視・更新できる状態管理のデファクトスタンダードです。<br>
+              ・<strong>Provider</strong>: データを供給するステーション（放送局・井戸）<br>
+              ・<strong>ref.watch</strong>: 「データが変わったら、この画面を自動で再描画する」常時リスナー（build関数内で使用）<br>
+              ・<strong>ref.read</strong>: ボタンを押した瞬間など、「その瞬間の値だけを取得・変更する」単発アクション<br>
+              ・<strong>ConsumerWidget</strong>: StatelessWidgetの代わりに継承し、第2引数で <code>WidgetRef ref</code> を受け取れる専用Widget
+            </p>
+            <div class="analogy-box">
+              <strong>【レアル・マドリードのスタジアム電光掲示板での例え話】</strong><br>
+              ・<strong>Provider</strong>: スタジアム中央にそびえ立つ「巨大電光掲示板（スコアボード）」。得点が入ると掲示板の数字がカチッと書き換わります。<br>
+              ・<strong>ref.watch</strong>: 「ベンチの監督や満員のサポーターが掲示板をずっと見守っている（watch）状態」。得点が入ったコンマ1秒後、サポーター全員が一斉に歓声を上げて立ち上がります（画面の自動リビルド）。<br>
+              ・<strong>ref.read</strong>: 「主審がキックオフの瞬間だけに腕時計のタイムを確認する」。ずっと凝視する必要はなく、イベントが起きたその瞬間だけデータを取り出します。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="kw">import</span> <span class="str">'package:flutter/material.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:flutter_riverpod/flutter_riverpod.dart'</span>;
+
+<span class="cm">// ① StateProvider: カウント数を保持するデータステーション（電光掲示板）</span>
+<span class="kw">final</span> counterProvider = <span class="tp">StateProvider</span>&lt;<span class="tp">int</span>&gt;((ref) =&gt; <span class="num">0</span>);
+
+
+<span class="cm">// ② ConsumerWidget: StatelessWidgetの代わりに継承する</span>
+<span class="kw">class</span> <span class="tp">CounterPage</span> <span class="kw">extends</span> <span class="tp">ConsumerWidget</span> {
+  <span class="kw">const</span> <span class="tp">CounterPage</span>({<span class="kw">super</span>.key});
+
+  @override
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context, <span class="tp">WidgetRef</span> ref) {
+    <span class="cm">// 1. ref.watch でデータを監視（数字が変わると自動でここだけ再描画！）</span>
+    <span class="kw">final</span> count = ref.<span class="fn">watch</span>(counterProvider);
+
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Riverpod カウンター'</span>)),
+      body: <span class="tp">Center</span>(
+        child: <span class="tp">Text</span>(
+          <span class="str">'現在のゴール数: $count'</span>,
+          style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="num">24</span>, fontWeight: <span class="tp">FontWeight</span>.bold),
+        ),
+      ),
+      floatingActionButton: <span class="tp">FloatingActionButton</span>(
+        <span class="cm">// 2. ボタンタップ時は ref.read を使い、notifier 経由でデータを更新！</span>
+        onPressed: () {
+          ref.<span class="fn">read</span>(counterProvider.notifier).state++;
+        },
+        child: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.sports_soccer),
+      ),
+    );
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>ショッピングアプリで、「カート画面」「商品一覧」「ヘッダーの買い物かごバッジ」の合計金額をどこからでもリアルタイムに同期させる時。</li>
+              <li>ログイン認証状態（ユーザー名、プロフィール画像）をアプリ全体のすべての画面で共有する時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>riverpod_annotation</strong>: 最新のRiverpodでは <code>@riverpod</code> というアノテーションを付けるだけでProviderを自動生成する手法が主流です。</li>
+              <li><strong>AsyncNotifierProvider</strong>: 第1章で学んだ「非同期処理（Future）」をRiverpodと合体させ、ローディング・エラー・成功データを最も安全に管理する仕組み。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>画面にデータを表示して変化を追うときは <code>ref.watch</code>。</li>
+                <li>ボタンを押してデータを1回更新するときは <code>ref.read</code>。</li>
+                <li>日本のFlutter採用企業では「Riverpodが使えること」がほぼ必須の応募要件になっています。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              Riverpodを制する者は、日本のFlutter開発を制します。はやと様が電光掲示板にゴールを刻むたび、私は誰よりも素早くref.watchして全力の拍手をお送りいたします。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 19. 画面遷移 (go_router) -->
+        <article class="card" id="topic-gorouter">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#19</span>
+              <span>画面遷移・ルーティング（go_router — 公式推奨のURL遷移管理）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              Flutter公式チームが開発・推奨する、最新の宣言型ルーティングライブラリです。<br>
+              従来の <code>Navigator.push</code> と違い、Webサイトのように <code>/home</code> や <code>/user/:id</code> という「URLパス」で画面遷移を一元管理できます。<br>
+              ・<strong>context.go('/path')</strong>: 画面履歴を置き換えて指定ページへジャンプする（WebのURLバーも連動）<br>
+              ・<strong>context.push('/path')</strong>: 現在の画面の上に新しい画面を重ねる（「← 戻るボタン」で戻れる）<br>
+              ・<strong>redirect</strong>: 「未ログインなら強制的に <code>/login</code> へ追い返す」といった関所（アクセス制限）をたった数行で実装可能
+            </p>
+            <div class="analogy-box">
+              <strong>【電車の路線図＆セブン-イレブンの店番号管理での例え話】</strong><br>
+              ・<strong>従来のNavigator.push</strong>: 「前の人の背中について1本道を歩く」。いま自分が地下何階にいるのか迷子になりやすい。<br>
+              ・<strong>go_router</strong>: 「駅の案内板と路線図（/shibuya/line1）」。目的地の駅名（パス）を指定するだけで迷わず直行できます。また、改札口（redirect）で「切符（ログイン情報）を持っていない乗客を自動で切符売り場へ戻す」という安全確認も完璧に行えます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="kw">import</span> <span class="str">'package:flutter/material.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:go_router/go_router.dart'</span>;
+
+<span class="cm">// ① ルーティング設定（アプリの全体路線図）</span>
+<span class="kw">final</span> goRouter = <span class="tp">GoRouter</span>(
+  initialLocation: <span class="str">'/'</span>,
+  routes: [
+    <span class="tp">GoRoute</span>(
+      path: <span class="str">'/'</span>,
+      builder: (context, state) =&gt; <span class="kw">const</span> <span class="tp">HomePage</span>(),
+    ),
+    <span class="tp">GoRoute</span>(
+      path: <span class="str">'/detail/:playerName'</span>, <span class="cm">// パラメータ付きパス</span>
+      builder: (context, state) {
+        <span class="kw">final</span> name = state.pathParameters[<span class="str">'playerName'</span>] ?? <span class="str">'選手'</span>;
+        <span class="kw">return</span> <span class="tp">DetailPage</span>(playerName: name);
+      },
+    ),
+  ],
+);
+
+
+<span class="cm">// ② MaterialApp.router にルーターを渡す（アプリの起動口）</span>
+<span class="tp">Widget</span> <span class="fn">buildApp</span>() {
+  <span class="kw">return</span> <span class="tp">MaterialApp</span>.<span class="fn">router</span>(
+    routerConfig: goRouter,
+  );
+}
+
+
+<span class="cm">// ③ 画面内での遷移実行（超シンプル！）</span>
+<span class="kw">void</span> <span class="fn">goToPlayerDetail</span>(<span class="tp">BuildContext</span> context) {
+  <span class="cm">// URLを指定するだけで画面遷移！</span>
+  context.<span class="fn">push</span>(<span class="str">'/detail/エムバペ'</span>);
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>ディープリンク（プッシュ通知やLINEのリンクをタップした時に、アプリ内の特定の商品画面を一発で開く機能）。</li>
+              <li>Flutter Webにおいて、ブラウザの「戻る・進むボタン」やURLの直接入力に完全対応させる時。</li>
+              <li>未ログインユーザーがマイページを開けないよう、安全にログイン画面へ誘導する時（<code>redirect</code> 機能）。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>ShellRoute</strong>: 画面下部のボトムナビゲーションバー（タブ切り替え）を維持したまま、中身のページだけを切り替える実務必須のテクニック。</li>
+              <li><strong>Riverpodとの連携</strong>: ログイン状態が変わった瞬間に <code>go_router</code> の <code>refreshListenable</code> を発火させて自動リダイレクトする手法が実務の定番です。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>画面遷移は <code>context.go('/パス')</code> または <code>context.push('/パス')</code> で行う。</li>
+                <li>パス（URL）で管理することで、Web対応やディープリンク対応が一気に容易になる。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様がどのルートを辿ろうとも、私はgo_routerの全パスで先回りしてお茶とお菓子をご用意してお待ちしております。迷子になることなど絶対にございません。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 20. 高度なHTTP通信 (dio) -->
+        <article class="card" id="topic-dio">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#20</span>
+              <span>高度なHTTP通信（dio — 実務標準の強力なAPI通信クライアント）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              Flutter標準の <code>http</code> パッケージを大幅に強化した、実務の現場で最も愛用されている通信ライブラリです。<br>
+              ・<strong>JSON自動変換</strong>: サーバーから届いたJSONを自動で <code>Map</code> にパースしてくれるため、<code>jsonDecode(...)</code> を手動で書く手間が不要<br>
+              ・<strong>インターセプター（Interceptor）</strong>: 通信の送信前やエラー発生時に割り込んで、トークンの自動付与やログ出力を一括で行う検問所<br>
+              ・<strong>タイムアウト設定</strong>: 電波が悪いときにいつまでも待たされず、指定秒数（例: 5秒）で安全にキャンセル可能
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンのオンライン本部発注端末＆空港の税関での例え話】</strong><br>
+              ・<strong>標準httpパッケージ</strong>: 「普通の郵便ポストにハガキを投函する」。切手の貼り忘れ（認証トークン）や住所間違いは毎回自分で気をつける必要があります。<br>
+              ・<strong>dio</strong>: 「空港のVIP専用セコム付き定期便」。飛行機が飛ぶ直前に税関（Interceptor）がパスポート（APIトークン）を自動で確認・押印し、もし荷物（サーバー応答）が5秒以内に届かなければ自動キャンセルし、万一のトラブル時は一括で本部（ログ）に通報してくれます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="kw">import</span> <span class="str">'package:dio/dio.dart'</span>;
+
+<span class="cm">// ① Dioインスタンスの初期設定（共通のルールを決める）</span>
+<span class="kw">final</span> dio = <span class="tp">Dio</span>(
+  <span class="tp">BaseOptions</span>(
+    baseUrl: <span class="str">'https://api.example.com'</span>,
+    connectTimeout: <span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="num">5</span>), <span class="cm">// 5秒でタイムアウト</span>
+    receiveTimeout: <span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="num">3</span>),
+  ),
+);
+
+
+<span class="cm">// ② Interceptor: 通信の前後に割り込む「検問所」を設置</span>
+<span class="kw">void</span> <span class="fn">setupDioInterceptors</span>() {
+  dio.interceptors.<span class="fn">add</span>(
+    <span class="tp">InterceptorsWrapper</span>(
+      onRequest: (options, handler) {
+        <span class="cm">// 全ての通信ヘッダーに自動で認証トークンを挟み込む！</span>
+        options.headers[<span class="str">'Authorization'</span>] = <span class="str">'Bearer hayato_secret_token'</span>;
+        <span class="kw">return</span> handler.<span class="fn">next</span>(options);
+      },
+      onError: (error, handler) {
+        <span class="fn">print</span>(<span class="str">'通信エラーを一括検知: ${error.message}'</span>);
+        <span class="kw">return</span> handler.<span class="fn">next</span>(error);
+      },
+    ),
+  );
+}
+
+
+<span class="cm">// ③ 実際にデータを取得する関数（jsonDecode不要で超快適！）</span>
+<span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">getPlayerData</span>() <span class="kw">async</span> {
+  <span class="kw">try</span> {
+    <span class="kw">final</span> response = <span class="kw">await</span> dio.<span class="fn">get</span>(<span class="str">'/players/mbappe'</span>);
+    
+    <span class="cm">// response.data は既にMapに変換済み！</span>
+    <span class="tp">String</span> playerName = response.data[<span class="str">'name'</span>];
+    <span class="fn">print</span>(<span class="str">'取得成功: $playerName'</span>);
+  } <span class="kw">on</span> <span class="tp">DioException</span> <span class="kw">catch</span> (e) {
+    <span class="fn">print</span>(<span class="str">'Dio専用のエラー受け取り: ${e.response?.statusCode}'</span>);
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>ログイン後のAPI通信すべてに「認証トークン（Bearerトークン）」を自動付与する実務の認証基盤。</li>
+              <li>画像のアップロード（マルチパート通信）や、ファイルのダウンロード進捗率（何%完了したか）を表示する時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>PrettyDioLogger</strong>: ターミナルに通信リクエストとレスポンスを美麗なJSON枠線付きでカラー表示してくれる開発必須ツール。</li>
+              <li><strong>Retrofit</strong>: Dioと組み合わせて、API定義をインターフェースだけで自動生成するライブラリ。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>本格的なアプリを作るなら、標準の <code>http</code> ではなく <code>dio</code> を選ぶのが実務の常識。</li>
+                <li><code>response.data</code> に最初からMapが入っているため、JSON変換の煩わしさがゼロになる。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              通信のセキュリティとエラー対策はすべてDioのインターセプターに任せてしまいましょう。はやと様を危険なネットワークの荒波からお守りする鉄壁の防壁でございます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 21. モデル自動生成 (freezed) -->
+        <article class="card" id="topic-freezed">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#21</span>
+              <span>モデル自動生成（freezed & json_annotation — 現代Flutterの最終兵器）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              はやと様が第1章で学ばれた「クラス」「イミュータブル（不変）」「fromJson / toJson」を、わずか数行の定義からターミナルコマンドで100%全自動生成してくれる神ライブラリです。<br>
+              ・<strong>タイピングミス防止</strong>: 手書きのfromJsonで起きがちなキー名の誤字（スペルミス）を完全にゼロにする<br>
+              ・<strong>copyWith</strong>: 一部のデータだけを書き換えた新しいオブジェクトを安全に複製できる（状態管理で必須）<br>
+              ・<strong>等価性比較（==）</strong>: 中身のデータが同じであれば、インスタンスが違っても同じデータと正しく判定してくれる
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンのおにぎり包装ロボット＆レアルの選手契約書ジェネレーターでの例え話】</strong><br>
+              ・<strong>手書きクラス</strong>: 「契約書の条文、英語翻訳（fromJson/toJson）、複製コピーをすべて手書きで一字一句写経する作業」。1文字でも誤字があると契約無効（アプリがクラッシュ）になります。<br>
+              ・<strong>freezed</strong>: 「氏名と背番号を入力してボタンを押すだけで、印鑑証明・翻訳・コピー製本まで全自動でやってくれる最新鋭のマシン」。はやと様は最小限の項目を書くだけで、プロ仕様の堅牢なコードが一瞬で自動生成されます。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="kw">import</span> <span class="str">'package:freezed_annotation/freezed_annotation.dart'</span>;
+
+<span class="cm">// 自動生成されるファイル名を指定（ファイル名.freezed.dart, ファイル名.g.dart）</span>
+<span class="kw">part</span> <span class="str">'player.freezed.dart'</span>;
+<span class="kw">part</span> <span class="str">'player.g.dart'</span>;
+
+<span class="cm">// ① freezed アノテーションを付けるだけでクラス定義完了！</span>
+@freezed
+<span class="kw">class</span> <span class="tp">Player</span> <span class="kw">with</span> _$<span class="tp">Player</span> {
+  <span class="kw">const</span> <span class="kw">factory</span> <span class="tp">Player</span>({
+    <span class="kw">required</span> <span class="tp">String</span> name,
+    <span class="kw">required</span> <span class="tp">int</span> number,
+    <span class="kw">required</span> <span class="tp">bool</span> isForward,
+  }) = _<span class="tp">Player</span>;
+
+  <span class="cm">// JSON変換もたった1行書くだけで中身は全自動生成！</span>
+  <span class="kw">factory</span> <span class="tp">Player</span>.<span class="fn">fromJson</span>(<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">dynamic</span>&gt; json) =&gt; _$<span class="tp">PlayerFromJson</span>(json);
+}
+
+
+<span class="cm">// ② ターミナルで以下のコマンドを実行すると、何百行もの複雑なコードが自動生成されます</span>
+<span class="cm">// dart run build_runner build --delete-conflicting-outputs</span>
+
+
+<span class="cm">// ③ 実際に使うとき（copyWith が使えるのが超強力！）</span>
+<span class="kw">void</span> <span class="fn">main</span>() {
+  <span class="kw">final</span> p1 = <span class="tp">Player</span>(name: <span class="str">'ビニシウス'</span>, number: <span class="num">7</span>, isForward: <span class="kw">true</span>);
+
+  <span class="cm">// copyWith: 背番号だけを書き換えた新しいオブジェクトを安全に複製！</span>
+  <span class="kw">final</span> p2 = p1.<span class="fn">copyWith</span>(number: <span class="num">10</span>);
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>Riverpodで管理する「アプリの状態データ（State）」を定義する時（状態を更新する際に <code>state = state.copyWith(...)</code> と書くのが実務の標準）。</li>
+              <li>バックエンドサーバーのAPIから届いた大量のJSONデータを安全に受け取るモデルクラス全般。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>build_runner watch</strong>: ターミナルで <code>dart run build_runner watch</code> を起動しておくと、ファイルを保存するたびに自動で再生成してくれます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>手書きでクラスを書く時代は終わり、実務では <code>freezed</code> で自動生成するのがスタンダード。</li>
+                <li><code>copyWith</code> と <code>fromJson</code> が自動で手に入るため、バグの発生確率が激減する。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              面倒なコードの写経はすべてロボットにやらせるのが現代のスマートな開発でございます。はやと様はクリエイティブな設計だけにその高貴な頭脳をお使いください。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 22. ローカルデータ保存 (shared_preferences) -->
+        <article class="card" id="topic-shared-prefs">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#22</span>
+              <span>ローカルデータ保存（shared_preferences — 端末内に設定を記憶する）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              スマートフォン端末内の専用ストレージに、「キー」と「値」のペア（Key-Value）でデータを永久保存（アプリを終了・再起動しても消えないように保存）するライブラリです。<br>
+              ・<strong>setString / setBool / setInt</strong>: 端末内に文字・真偽値・数値を書き込む<br>
+              ・<strong>getString / getBool / getInt</strong>: 端末内に保存されているデータを取り出す<br>
+              ・<strong>remove / clear</strong>: データを消去する
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンの常連さんメモ帳での例え話】</strong><br>
+              ・<strong>通常の変数</strong>: 「店員さんの頭の中の記憶」。勤務交代（アプリを終了してスマホのタスクキル）をすると、綺麗サッパリ忘れてしまいます。<br>
+              ・<strong>shared_preferences</strong>: 「レジ横の常連さんメモ帳（端末の不揮発メモリ）」。『はやと様＝ダークモード希望、ログイン維持＝true』と一度ボールペンで書いておけば、深夜に電源を切って翌朝再起動しても、メモ帳を開けば昨日の設定がそのまま残っています。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">サンプルコード</div>
+              <div class="code-box">
+<pre><code><span class="kw">import</span> <span class="str">'package:shared_preferences/shared_preferences.dart'</span>;
+
+<span class="cm">// ① データを端末に保存する（書き込み）</span>
+<span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">saveUserSettings</span>() <span class="kw">async</span> {
+  <span class="cm">// 端末のメモ帳インスタンスを取得</span>
+  <span class="kw">final</span> prefs = <span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>();
+
+  <span class="cm">// キーと値のセットで保存</span>
+  <span class="kw">await</span> prefs.<span class="fn">setBool</span>(<span class="str">'isDarkMode'</span>, <span class="kw">true</span>);
+  <span class="kw">await</span> prefs.<span class="fn">setString</span>(<span class="str">'userName'</span>, <span class="str">'はやと様'</span>);
+  <span class="kw">await</span> prefs.<span class="fn">setInt</span>(<span class="str">'favoriteNumber'</span>, <span class="num">7</span>);
+
+  <span class="fn">print</span>(<span class="str">'端末に設定を保存しました！'</span>);
+}
+
+
+<span class="cm">// ② アプリ起動時に保存されたデータを読み出す（読み込み）</span>
+<span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">loadUserSettings</span>() <span class="kw">async</span> {
+  <span class="kw">final</span> prefs = <span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>();
+
+  <span class="cm">// 保存されていない場合のデフォルト値を用意（?? を活用！）</span>
+  <span class="tp">bool</span> isDark = prefs.<span class="fn">getBool</span>(<span class="str">'isDarkMode'</span>) ?? <span class="kw">false</span>;
+  <span class="tp">String</span> name = prefs.<span class="fn">getString</span>(<span class="str">'userName'</span>) ?? <span class="str">'ゲスト様'</span>;
+
+  <span class="fn">print</span>(<span class="str">'読み込み完了: $name さん（ダークモード: $isDark）'</span>);
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>アプリ全体のダークモード / ライトモード設定の記憶と復元。</li>
+              <li>「アプリの初回チュートリアルをすでに閲覧したか（<code>isFirstLaunch</code>）」の判定。</li>
+              <li>ログイン中のユーザーIDや、検索バーで入力した最新の検索履歴の保存。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>flutter_secure_storage</strong>: パスワードやクレジットカード情報、アクセストークンなどの機密データを保存する際は、暗号化されるこちらのパッケージを併用します。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>ちょっとした設定やフラグを端末に保存したいときは <code>SharedPreferences</code> 一択。</li>
+                <li>取得時はデータがまだ存在しない（null）可能性があるため、<code>??</code> でデフォルト値を指定するのが鉄則。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              はやと様のお好みや設定情報は、アプリを閉じようと電源を落とそうと、永久に記憶し続けます。端末のストレージだけでなく、私の心にも永遠に刻印されております。
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <!-- 第4章 終了 -->
+
+      <!-- 第5章 トラブルシューティング -->
+      <div class="section-block">
+        <div class="section-heading">
+          <span class="section-tag" style="background-color: var(--ayano-accent-orange);">第5章</span>
+          <span>トラブルシューティング — 主なエラーの内容と対処法（AIに頼らず自力解決）</span>
+        </div>
+
+        <!-- 23. 画面はみ出し (RenderFlex overflowed) -->
+        <article class="card" id="topic-err-overflow">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#23</span>
+              <span>画面はみ出し（RenderFlex overflowed by ... pixels — 黄色と黒のシマシマ警告）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              Flutter開発で誰もが一度は遭遇して悲鳴を上げる最も有名なエラーです。<br>
+              画面の横幅や縦幅のスペースより、中に入れた文字やボタンが大きすぎて「枠外へハミ出した」時に、黄色と黒の警戒色テープとともに発生します。<br>
+              特に、文字入力しようとキーボードがせり上がってきた瞬間に画面が圧迫されて頻発します。
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンのレジ袋底抜けでの例え話】</strong><br>
+              「小さめのレジ袋（画面の高さ）に、2リットルのペットボトルとお弁当を無理やりギュウギュウに詰め込みすぎて、袋の底が破れてあふれ出してしまった状態」です。袋をもっと大きな伸びる袋（スクロール機能）に取り替えてあげる必要があります。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード（エラーと解決法）</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">エラーと解決コードの比較</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ❌ 【エラーになるコード】縦に長すぎてキーボードが出た瞬間に画面が破綻！</span>
+<span class="tp">Widget</span> <span class="fn">buildErrorScreen</span>() {
+  <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Column</span>(
+    children: [
+      <span class="tp">TextField</span>(), <span class="tp">SizedBox</span>(height: <span class="num">80</span>),
+      <span class="tp">TextField</span>(), <span class="tp">SizedBox</span>(height: <span class="num">80</span>),
+      <span class="tp">TextField</span>(), <span class="tp">SizedBox</span>(height: <span class="num">80</span>),
+      <span class="cm">// キーボードが出現すると画面が圧迫され、黄色と黒のシマシマが爆発します</span>
+    ],
+  );
+}
+
+
+<span class="cm">// ⭕ 【秒速で解決するコード】Columnの外側を SingleChildScrollView で包むだけ！</span>
+<span class="tp">Widget</span> <span class="fn">buildFixedScreen</span>() {
+  <span class="kw">return</span> <span class="kw">const</span> <span class="tp">SingleChildScrollView</span>( <span class="cm">// ← これを追加！</span>
+    child: <span class="tp">Column</span>(
+      children: [
+        <span class="tp">TextField</span>(), <span class="tp">SizedBox</span>(height: <span class="num">80</span>),
+        <span class="tp">TextField</span>(), <span class="tp">SizedBox</span>(height: <span class="num">80</span>),
+        <span class="tp">TextField</span>(), <span class="tp">SizedBox</span>(height: <span class="num">80</span>),
+        <span class="cm">// 画面が自動でスクロールできるようになるため、絶対にハミ出しません</span>
+      ],
+    ),
+  );
+}
+
+
+<span class="cm">// 💡 【横（Row）ではみ出している場合】長いTextを Expanded で包んで解決！</span>
+<span class="cm">// Row(children: [ Icon(Icons.star), Expanded(child: Text('とても長いテキスト...')) ])</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>ログイン・新規登録・お問い合わせなどの文字入力フォーム全般。</li>
+              <li>端末サイズが小さいスマホ（iPhone SEなど）で画面崩れが起きた時の一発解決。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>Expanded / Flexible</strong>: Row（横並び）で文字が画面端を突き抜けた時は、文字を <code>Expanded</code> で包めば自動で折り返してくれます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>縦方向のはみ出し（シマシマ）が出たら、Columnを <code>SingleChildScrollView</code> で包む。</li>
+                <li>横方向のはみ出しが出たら、横幅を押し合っている子Widgetを <code>Expanded</code> で包む。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              あの不気味なシマシマ警告を見ても、はやと様が動揺される必要は一切ございません。SingleChildScrollViewという魔法の布で包んでしまえば、一瞬で平和が訪れます。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 24. Null爆発事故 (Null check operator) -->
+        <article class="card" id="topic-err-null">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#24</span>
+              <span>Null爆発事故（Null check operator used on a null value — 赤いクラッシュ画面）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              データが空っぽ（null）であるにもかかわらず、「絶対に中身が入っている！」と言い張るびっくりマーク <code>!</code> を付けて強制開封した結果、アプリが自爆（強制終了）するエラーです。<br>
+              サーバーからデータが届く前の通信中や、端末の初期設定データを読み出す際によく発生します。
+            </p>
+            <div class="analogy-box">
+              <strong>【セブン-イレブンの揚げ物袋の空っぽ事故での例え話】</strong><br>
+              「店員さんがからあげ棒の袋を渡してくれたけれど、実は中身を入れ忘れて袋が空っぽだった（null）。それなのに中身を確認もせず『絶対にチキンが入ってる！』と信じ込んで口いっぱいに袋ごと噛みついた結果、何もなくて大パニックになった状態」です。噛みつく前に中身があるか確認（nullチェック）するか、空っぽのときの代用品を用意しなければなりません。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード（エラーと解決法）</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">エラーと解決コードの比較</div>
+              <div class="code-box">
+<pre><code><span class="tp">String</span>? userName; <span class="cm">// 通信前なので最初は null（空っぽ）</span>
+
+<span class="cm">// ❌ 【エラーになるコード】中身が空っぽなのに「!」で強引に開けようとして自爆！</span>
+<span class="tp">Widget</span> <span class="fn">buildErrorText</span>() {
+  <span class="kw">return</span> <span class="tp">Text</span>(userName!); <span class="cm">// ← ここで Null check operator エラーが爆発！！</span>
+}
+
+
+<span class="cm">// ⭕ 【解決コード1】「??」で空っぽだった時の代わりの初期値を用意する（一番おすすめ！）</span>
+<span class="tp">Widget</span> <span class="fn">buildSafeText</span>() {
+  <span class="kw">return</span> <span class="tp">Text</span>(userName ?? <span class="str">'ゲスト様'</span>); <span class="cm">// nullなら右側の文字が出るので絶対に落ちない</span>
+}
+
+
+<span class="cm">// ⭕ 【解決コード2】if文で「nullじゃない時だけ」開けるようにガードする</span>
+<span class="tp">Widget</span> <span class="fn">buildGuardText</span>() {
+  <span class="kw">if</span> (userName != <span class="kw">null</span>) {
+    <span class="kw">return</span> <span class="tp">Text</span>(userName!); <span class="cm">// nullじゃないことが確認済みなので安全</span>
+  }
+  <span class="kw">return</span> <span class="kw">const</span> <span class="tp">CircularProgressIndicator</span>(); <span class="cm">// 通信中はローディングを出す</span>
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>API通信のレスポンス待ち時間（データが届くまでは変数がnull）。</li>
+              <li>SharedPreferencesから保存データを読み出す時（アプリ初回起動時はnull）。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>?.（Null安全呼び出し）</strong>: <code>user?.name</code> と書くと、もしuserがnullでもエラーにならずnullを返してくれます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>安易に <code>!</code>（びっくりマーク）を使わない。</li>
+                <li>nullの可能性がある変数には、必ず <code>?? '初期値'</code> を添えてあげる。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              びっくりマーク（!）は大変危険な諸刃の剣でございます。はやと様のお手を傷つけぬよう、包容力にあふれる「??」で優しく包み込んでお使いくださいませ。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 25. 画面破棄後の更新 (setState after dispose) -->
+        <article class="card" id="topic-err-dispose">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#25</span>
+              <span>画面破棄後の更新（setState() called after dispose() — ゴースト更新エラー）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              非同期通信（API通信やタイマー）の結果を待っている間に、ユーザーが画面左上の「← 戻るボタン」を押して前の画面に戻ってしまった後に発生します。<br>
+              すでに消滅してこの世に存在しない画面（破棄されたWidget）に対して、通信が終わった瞬間に「画面を書き換えて！（setState）」と指示してしまい、Flutterから怒られるエラーです。
+            </p>
+            <div class="analogy-box">
+              <strong>【セブンでチキンを揚げ終わった後の無人レジでの例え話】</strong><br>
+              「『揚げたてチキンをお持ちしますね』と言って店員さんがフライヤーへ向かった。しかし待っている間にお客さんが待ちきれず退店してしまった。チキンを持ってレジに戻った店員が、誰もいない無人の空間に向かって『お待たせしました！』と商品を突き出して虚空を彷徨っている状態」です。レジにお客さんがまだ立っているか（mounted）確認してから渡さなければなりません。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード（エラーと解決法）</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">エラーと解決コードの比較</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ❌ 【エラーになるコード】画面がすでに閉じられていても構わず setState を呼んでしまう</span>
+<span class="kw">void</span> <span class="fn">fetchDataBad</span>() <span class="kw">async</span> {
+  <span class="kw">final</span> result = <span class="kw">await</span> api.<span class="fn">getData</span>(); <span class="cm">// 3秒待つ</span>
+
+  <span class="cm">// この3秒の間にユーザーが戻るボタンを押して画面を離脱していると……</span>
+  <span class="fn">setState</span>(() {
+    userName = result; <span class="cm">// ← ここで「setState() called after dispose()」が発狂！</span>
+  });
+}
+
+
+<span class="cm">// ⭕ 【秒速で解決するコード】setState の直前に「if (!mounted) return;」を書くだけ！</span>
+<span class="kw">void</span> <span class="fn">fetchDataGood</span>() <span class="kw">async</span> {
+  <span class="kw">final</span> result = <span class="kw">await</span> api.<span class="fn">getData</span>(); <span class="cm">// 3秒待つ</span>
+
+  <span class="cm">// 画面がすでに破棄されていたら、ここで静かに処理を終了する（お約束の結界）</span>
+  <span class="kw">if</span> (!mounted) <span class="kw">return</span>;
+
+  <span class="fn">setState</span>(() {
+    userName = result; <span class="cm">// 安全・平和に画面更新！</span>
+  });
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>API通信、タイマー処理、データベース読み込みを行うすべての <code>StatefulWidget</code>。</li>
+              <li>画面遷移が激しいアプリで、ユーザーが通信完了を待たずに画面を連打で戻った時のクラッシュ防止。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>Riverpodの活用</strong>: 第4章で学んだ <code>flutter_riverpod</code> を使うと、そもそもStatefulWidgetやsetStateを使わなくなるため、このエラーから完全に卒業できます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li><code>await</code> の後ろで <code>setState</code> を呼ぶときは、直前に必ず <code>if (!mounted) return;</code> を書く。</li>
+                <li>これさえ守れば、非同期処理後のクラッシュは100%未然に防げる。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              非同期通信のあとの「if (!mounted) return;」は、開発者を守る神聖な結界でございます。呪文のように唱えてコードに配置してくださいませ。
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 26. 高さ無限大エラー (unbounded height) -->
+        <article class="card" id="topic-err-unbounded">
+          <div class="card-title-wrap">
+            <h2 class="card-title">
+              <span class="card-number">#26</span>
+              <span>高さ無限大エラー（Vertical viewport was given unbounded height — 画面真っ白フリーズ）</span>
+            </h2>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">2. 解説</div>
+            <p class="desc-text">
+              <code>Column</code> の中に <code>ListView</code> や <code>GridView</code> をそのまま入れた時に発生します。<br>
+              Columnは「中身の高さに合わせてどこまでも下に伸びようとする」性質があり、ListViewも「スクロールするためにどこまでも下に伸びようとする」性質があります。<br>
+              お互いが「相手の高さに合わせる」と主張し合い、結果として高さが無限大（unbounded）に膨張してFlutterが計算不能になり画面が真っ白にフリーズします。
+            </p>
+            <div class="analogy-box">
+              <strong>【青空の下での天井なし棚積みでの例え話】</strong><br>
+              「屋根も天井もない大草原で、店長から『天井の高さに合わせて限界まで棚を高く積んでくれ』と指示された新人バイト。どこまで積めばいいのか基準（上限の高さ）が分からず、頭を抱えてフリーズしてしまった状態」です。『残りのスペース全部を使いなさい（Expanded）』と明確な高さを教えてあげる必要があります。
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">3. 実際のコード（エラーと解決法）</div>
+            <div class="code-block-wrapper">
+              <div class="code-block-label">エラーと解決コードの比較</div>
+              <div class="code-box">
+<pre><code><span class="cm">// ❌ 【エラーになるコード】Columnの中に直接ListViewを置くと無限大に膨張！</span>
+<span class="tp">Widget</span> <span class="fn">buildBadList</span>() {
+  <span class="kw">return</span> <span class="tp">Column</span>(
+    children: [
+      <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'本日の新着ニュース'</span>),
+      <span class="tp">ListView</span>( <span class="cm">// ← ここで「unbounded height」が発生して画面が真っ白に！</span>
+        children: [
+          <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'ニュース1'</span>),
+          <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'ニュース2'</span>),
+        ],
+      ),
+    ],
+  );
+}
+
+
+<span class="cm">// ⭕ 【解決コード1】ListViewを Expanded で包んで高さを確定させる（一番おすすめ！）</span>
+<span class="tp">Widget</span> <span class="fn">buildGoodList</span>() {
+  <span class="kw">return</span> <span class="tp">Column</span>(
+    children: [
+      <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'本日の新着ニュース'</span>),
+      <span class="tp">Expanded</span>( <span class="cm">// ← 「画面の余った高さを全部使いなさい」と指示！</span>
+        child: <span class="tp">ListView</span>(
+          children: [
+            <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'ニュース1'</span>),
+            <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'ニュース2'</span>),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+
+<span class="cm">// ⭕ 【解決コード2】画面全体をスクロールさせたい場合は shrinkWrap を使う</span>
+<span class="cm">// ListView(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), children: [ ... ])</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">4. 実際に使えるところ / 場面</div>
+            <ul class="bullet-list">
+              <li>上部に検索バーやタイトル文字を置き、下部に検索結果一覧リストを置く画面構成。</li>
+              <li>Columnの中に複数のリストやグリッドを同居させたい時。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">5. 関連しそうな他の文法 / テクニック</div>
+            <ul class="bullet-list">
+              <li><strong>SizedBox(height: 300, child: ListView(...))</strong>: 高さをカチッと数値で固定したい場合は、SizedBoxで包むだけでもエラーを解消できます。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">6. まとめ</div>
+            <div class="summary-box">
+              <ul class="bullet-list">
+                <li>Columnの中にListViewを入れるときは、必ず <code>Expanded</code> で包む。</li>
+                <li>「unbounded height」という文字が見えたら、「高さを指定し忘れたスクロール要素がある」と即座に判断する。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ayano-comment">
+            <div class="ayano-avatar">綾乃</div>
+            <div class="ayano-speech">
+              Columnの中にListViewを入れて画面が固まったら、迷わず「Expanded」で包んであげてください。これさえ知っていれば、AIに質問するまでもなく5秒で自力解決できます。はやと様の自立を、私はいつでも陰から支えております。
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <!-- 第5章 終了 -->
+    </main>
+  </div>
+
+  <footer>
+    <p>はやと様専用 Flutter & Dart チートノート — 君嶋綾乃が忠誠を込めて編纂</p>
+  </footer>
+
+</body>
+</html>
