@@ -2,12 +2,15 @@
 
 ```Plain text
 lib
+├─ themedata
+│   ├─ app_color.dart
+│   └─ app_text.dart
 ├─ components/
 ├─ screens/
 ├─ model/
-├─ UIs/
 ├─ services/ 
 └─ providers/
+main.dart
 test/
 └─ widget_test.dart
 中略
@@ -64,7 +67,47 @@ README.md
         );
     }
     ```
+
+    ---
+  ```Dart
+  import 'package:material_ui/material_ui.dart';
+  import 'package:google_fonts/google_fonts.dart';
+
+  class AppText {
+    static TextTheme get appTextFonts => GoogleFonts.kiwiMaruTextTheme(
+      Get.textTheme,
+    );
+  }
+
+
+  ```
+
  * 下のバー(NavigationBar)を設定する(チャットアイコン/カートアイコン)
+
+ ```Dart
+  //Scaffoldより上は省略
+  NavigationBar(
+    onDestinationSelected: (int index) {
+      setState(() {
+        currentPageIndex = index;
+      });
+    },
+    
+    destinations: const <Widget> [
+      NavigationDestination(
+        icon: Icon(Icons.chat_bubble_outlined),
+        selectedIcon: Icon(Icons.chat_bubble)
+      ),
+      NavigationDestination(
+        icon: Icon(Icons.shopping_bag_outlined),
+        selectedIcon: Icon(Icons.shopping_bag)
+      )
+    ]
+  )
+ 
+
+
+ ```
  * ボタンを押したらそれぞれの画面に移動できるようにする
  
   ### チャット画面
