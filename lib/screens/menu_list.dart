@@ -13,6 +13,7 @@ class _MenuListState extends State<MenuList> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: AppTheme.mainColor,
         title: Text(
           "Menu List",
           style: AppTheme.bodyFonts,

@@ -14,13 +14,21 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: AppTheme.mainColor,
         title: Text(
           "test",
           style: AppTheme.bodyFonts,
         ),
       ),
-      body: Center(
-        child: TextInput(),
+      body: Column(
+        children: [
+          Expanded(child: Center(child: Text("チャット欄"))),
+          Padding(
+            padding: EdgeInsets.all(16),
+            child: TextInput(),
+          )
+          
+        ],
       )
     );
   }

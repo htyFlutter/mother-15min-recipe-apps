@@ -1,5 +1,6 @@
 import 'package:flutter_packages/screens/chat_screen.dart';
 import 'package:flutter_packages/screens/menu_list.dart';
+import 'package:flutter_packages/themedata/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -12,8 +13,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(),
-      title: "Mother 15 minites App",
+      theme: AppTheme.light,
+      title: "Mother 15 minutes App",
       home: MotherCookingApp(),
     );
   }
@@ -39,27 +40,39 @@ class _MotherCookingAppState extends State<MotherCookingApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.mainColor,
       body: _screens[_selectedIndex],
-      bottomNavigationBar: NavigationBar(
-        onDestinationSelected: (int index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-        selectedIndex: _selectedIndex,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-        destinations: const <Widget>[
-          NavigationDestination(
-            icon: Icon(Icons.chat_bubble_outlined),
-            selectedIcon: Icon(Icons.chat_bubble),
-            label: "チャット",
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
-            label: "メニュー一覧",
-          ),
-        ],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(
+              color: AppTheme.black,
+              width: 1,
+            )
+          )
+        ),
+        child: NavigationBar(
+          backgroundColor: AppTheme.mainColor,
+          onDestinationSelected: (int index) {
+            setState(() {
+              _selectedIndex = index;
+            });
+          },
+          selectedIndex: _selectedIndex,
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+          destinations: const <Widget>[
+            NavigationDestination(
+              icon: Icon(Icons.chat_bubble_outlined),
+              selectedIcon: Icon(Icons.chat_bubble),
+              label: "チャット",
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.menu_book_outlined),
+              selectedIcon: Icon(Icons.menu_book),
+              label: "メニュー一覧",
+            ),
+          ],
+        ),
       ),
     );
   }

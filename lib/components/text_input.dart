@@ -1,3 +1,4 @@
+import 'package:flutter_packages/themedata/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TextInput extends StatefulWidget {
@@ -17,6 +18,7 @@ class _TextInputState extends State<TextInput> {
     super.dispose();
   }
 
+  //レイアウト
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -26,8 +28,16 @@ class _TextInputState extends State<TextInput> {
         controller: _controller,
         decoration: InputDecoration(
           filled: true,
-          fillColor: Color(0xFFBFC5CA),        
-          hintText: 'AIに聞く',
+          fillColor: Color(0xFFBFC5CA),  
+          prefixIcon: IconButton(
+            onPressed: (){}, 
+            icon: Icon(Icons.photo_camera, color: AppTheme.greenColor)
+          ),      
+          hintText: '部品完成！',
+          suffixIcon: IconButton(
+            onPressed: (){}, 
+            icon: Icon(Icons.send, color: AppTheme.greenColor)
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(50)
           ),                   

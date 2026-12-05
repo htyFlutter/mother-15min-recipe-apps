@@ -9,9 +9,12 @@ class AppTheme {
 
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF1A1A1A);
+  static const Color grey = Color(0xFFD9D9D9);
 
+  //それぞれの色を決める
   static ThemeData get light => ThemeData(
     useMaterial3: true,
+    scaffoldBackgroundColor: mainColor,
     colorScheme: const ColorScheme(
       brightness: Brightness.light,
       primary: mainColor,
@@ -36,6 +39,6 @@ class AppTheme {
       GoogleFonts.kiwiMaru(fontSize: 24, color: black);
 
   //チャット内のフォント
-  static TextStyle get chatFonts => 
-      GoogleFonts.kiwiMaru(fontSize: 16,color: black);
+  static TextStyle get chatFonts =>
+      GoogleFonts.kiwiMaru(fontSize: 16, color: black);
 }
